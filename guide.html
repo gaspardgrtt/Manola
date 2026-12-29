@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manola installation guide</title>
+<meta name="description" content="Install Manola on your Mac in three steps.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+:root{color-scheme:light;--ink:#0b0a0e;--soft:#5f5d67;--line:#e0dfe4;--pale:#f4f4f6;--violet:#5a14e6;
+ --sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif;
+ --spring:cubic-bezier(.22,1.18,.36,1);--ease:cubic-bezier(.2,.8,.2,1);--e:max(5vw,18px,(100vw - 1200px)/2)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 var(--sys);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(32px,4vw,50px);letter-spacing:-.035em;line-height:1.06;font-weight:700;text-wrap:balance}
+h3{font-size:20px;letter-spacing:-.018em;line-height:1.3;font-weight:650}
+.g{padding-inline:var(--e)}
+.small{font-size:14.5px;line-height:1.5;color:var(--soft)}
+.top{display:flex;align-items:center;gap:10px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:18px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.brand img{width:34px;height:34px}
+.lang{font-size:15px;color:var(--soft);min-width:44px;height:44px}.lang:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:28px;background:var(--ink);color:#fff;font-weight:600;font-size:17.5px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),background .25s}
+.btn:hover{background:#2b2933}.btn:active{transform:scale(.97)}
+footer{padding-block:28px 34px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 28px}footer p{flex:1 1 420px}
+
+main{max-width:1200px;margin-inline:auto}
+.hd{padding-block:clamp(20px,4vw,48px) 0}.hd p{color:var(--soft);font-size:19px;margin-top:14px;max-width:36em;text-wrap:pretty}
+.hd h1{font-size:clamp(38px,5.4vw,68px);letter-spacing:-.045em;line-height:1.02;font-weight:700}
+.got{background:var(--pale);border-radius:18px;padding:16px 20px;margin-top:26px;width:max-content;max-width:100%}
+.steps{list-style:none;margin:clamp(34px,4.4vw,58px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,2.6vw,36px)}
+.pict{height:226px;border-radius:22px;background:var(--pale);display:grid;place-items:center;margin-bottom:20px;overflow:hidden;font-size:13px;line-height:1.35}
+.steps p{color:var(--soft);margin-top:5px}
+.dlg{width:224px;background:#fff;border-radius:16px;padding:18px 16px 14px;text-align:center;box-shadow:0 12px 30px -10px rgba(20,10,40,.35)}
+.dlg img{width:46px;margin:0 auto 8px}.dlg b{display:block;margin-bottom:12px}
+.dlg div,.oa{height:30px;border-radius:9px;background:#e9e7ec;display:grid;place-items:center;font-weight:550}
+.dlg div+div{margin-top:6px}.dlg .go,.oa{background:#0a6cff;color:#fff}
+.drag{display:flex;align-items:center;gap:20px}.drag img{width:78px}.drag svg{width:78px}
+.drag .ar{width:34px;stroke:var(--soft);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.setg{width:250px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 12px 30px -10px rgba(20,10,40,.35)}
+.setg p{margin:0 0 12px;color:var(--ink)}.oa{width:max-content;padding:0 13px;margin-left:auto}
+.ring{box-shadow:0 0 0 4px rgba(90,20,230,.28)}
+.cmd{display:flex;align-items:center;gap:12px;background:var(--night);color:#fff;border-radius:18px;padding:12px 12px 12px 20px}
+.cmd code{flex:1;font:14px/1.5 ui-monospace,"SF Mono",Menlo,monospace;overflow-wrap:anywhere}
+.cmd button{flex:none;height:44px;padding:0 18px;border-radius:12px;background:#2d2937;font-size:15px;font-weight:600;min-width:92px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(28px,5vw,72px);margin-block:clamp(52px,6vw,84px)}
+.two h2{font-size:clamp(25px,2.6vw,32px)}.two>div>p{color:var(--soft);margin:10px 0 18px}
+.two ol{margin:0;padding-left:1.25em;color:var(--soft)}.two li{padding:7px 0 7px 4px}
+.two dl{margin:0}.two dl div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid var(--line)}.two dd{margin:0;font-weight:600;white-space:nowrap}
+.cmd{--night:#0b0a0e}
+@media(max-width:900px){.steps,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.cmd{flex-direction:column;align-items:stretch;padding:16px}}
+</style>
+</head>
+<body>
+<header class="top g"><a class="brand" href="./"><img src="img/icon.png" alt="" width="34" height="34">Manola</a><button class="lang" id="lang">FR</button></header>
+<main style="max-width:none" class="g">
+ <div class="hd"><h1 data-fr="Installe Manola en trois étapes.">Install Manola in three steps.</h1>
+ <p data-fr="La première fois, macOS te demande de confirmer, parce que Manola n'est pas encore vérifié par Apple. Voici ce que tu verras.">The first time, macOS asks you to confirm, because Apple hasn't checked Manola yet. Here is what you'll see.</p>
+ <p class="got" id="got" style="font-size:16px;color:var(--ink)"><b id="gt"></b> <a href="https://github.com/gaspardgrtt/Manola/releases/latest/download/Manola.dmg" id="dl"></a></p></div>
+ <ol class="steps">
+  <li><div class="pict"><div class="drag"><img src="img/icon.png" alt=""><svg class="ar" viewBox="0 0 34 20"><path d="M2 10h29M23 3l8 7-8 7"/></svg><svg viewBox="0 0 78 66"><path d="M4 12a6 6 0 016-6h17l7 7h34a6 6 0 016 6v5H4z" fill="#3d9fe8"/><rect x="4" y="19" width="70" height="43" rx="6" fill="#62b8f5"/><path d="M39 29l-11 21M39 29l11 21M25 43h28" stroke="#2f86cc" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div></div>
+   <h3 data-fr="Glisse Manola dans Applications">Drag Manola to Applications</h3><p data-fr="Ouvre Manola.dmg dans tes téléchargements, puis fais glisser l'icône.">Open Manola.dmg from your downloads, then drag the icon across.</p></li>
+  <li><div class="pict"><div class="dlg"><img src="img/icon.png" alt=""><b data-fr="« Manola » n'a pas été ouvert">“Manola” Not Opened</b><div class="go ring" data-fr="Terminé">Done</div><div data-fr="Placer dans la corbeille">Move to Trash</div></div></div>
+   <h3 data-fr="Ouvre-le, puis clique sur Terminé">Open it, then click Done</h3><p data-fr="macOS bloque toute app qu'Apple n'a pas vérifiée. C'est normal à cette étape.">macOS stops any app Apple hasn't checked. That's expected at this step.</p></li>
+  <li><div class="pict"><div class="setg"><p data-fr="« Manola » a été bloqué pour protéger votre Mac.">“Manola” was blocked to protect your Mac.</p><div class="oa ring" data-fr="Ouvrir quand même">Open Anyway</div></div></div>
+   <h3 data-fr="Autorise-le une seule fois">Allow it, just once</h3><p data-fr="Réglages Système, Confidentialité et sécurité, tout en bas : Ouvrir quand même. Les mises à jour arrivent ensuite toutes seules.">System Settings, Privacy &amp; Security, scroll down: Open Anyway. Updates then arrive on their own.</p></li>
+ </ol>
+
+ <div class="two">
+  <div><h2 data-fr="Ça bloque ? Une seule ligne.">Stuck? One line does it.</h2><p data-fr="Ouvre l'app Terminal, colle cette ligne et appuie sur Entrée. Elle télécharge Manola, le copie dans Applications et l'ouvre.">Open the Terminal app, paste this line and press Return. It downloads Manola, copies it to Applications and opens it.</p>
+   <div class="cmd"><code id="code">curl -fsSL https://github.com/gaspardgrtt/Manola/releases/latest/download/install.sh | bash</code><button id="copy" data-fr="Copier">Copy</button></div>
+   <p class="small" style="margin-top:12px"><a href="https://github.com/gaspardgrtt/Manola/releases/latest/download/install.sh" data-fr="Lire le script avant">Read the script first</a></p></div>
+  <div><h2 data-fr="Ajoute ton iPhone.">Add your iPhone.</h2><p data-fr="L'iPhone et le Mac doivent être sur le même Wi-Fi.">Your iPhone and Mac need to be on the same Wi-Fi.</p>
+   <ol><li data-fr="Ouvre Manola sur le Mac, page iPhone : un code s'affiche.">Open Manola on the Mac and go to the iPhone page. A code appears.</li><li data-fr="Scanne-le avec l'appareil photo de l'iPhone.">Scan it with the iPhone camera.</li><li data-fr="Touche Partager, puis Sur l'écran d'accueil.">Tap Share, then Add to Home Screen.</li><li data-fr="Choisis une photo et glisse-la vers le haut.">Pick a photo and swipe it up.</li></ol></div>
+  <div><h2 data-fr="macOS demande un accès ?">macOS asks for access?</h2><p data-fr="Seulement quand une fonction en a besoin. Si tu refuses, seule cette fonction s'arrête.">Only when a feature needs it. If you say no, only that feature stays off.</p>
+   <dl><div><dt data-fr="Caméra">Camera</dt><dd data-fr="Visage, miroir">Face, mirror</dd></div><div><dt data-fr="Accessibilité">Accessibility</dt><dd data-fr="Gestes, appels, dictée">Gestures, calls, dictation</dd></div><div><dt data-fr="Micro">Microphone</dt><dd data-fr="Dictée">Dictation</dd></div><div><dt data-fr="Calendrier, position">Calendar, location</dt><dd data-fr="Rendez-vous, météo">Events, weather</dd></div></dl></div>
+  <div><h2 data-fr="Les raccourcis à garder.">Shortcuts worth keeping.</h2><p data-fr="Tu les retrouves dans Manola, page Raccourcis.">You'll find them in Manola too, on the Shortcuts page.</p>
+   <dl><div><dt data-fr="Verrouiller l'écran">Lock the screen</dt><dd>⌥ ⌘ L</dd></div><div><dt data-fr="Note rapide">Quick note</dt><dd>⌃ ⌥ N</dd></div><div><dt data-fr="Miroir">Mirror</dt><dd>⌃ ⌥ M</dd></div><div><dt data-fr="Traduire la sélection">Translate the selection</dt><dd>⌃ ⌥ T</dd></div></dl></div>
+ </div>
+</main>
+<footer class="g"><p data-fr="Manola est une app indépendante, sans lien avec Apple.">Manola is an independent app, not affiliated with Apple.</p><a href="./" data-fr="Retour au site">Back to the site</a></footer>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ua=navigator.userAgent, phone=/iPhone|iPad|Android/i.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1);
+let fr=(store.get('lang')||(navigator.language||'en').slice(0,2))==='fr';
+const L=(e,f)=>fr?f:e;
+const copy=async s=>{try{await navigator.clipboard.writeText(s);return true}catch{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}};
+const tr=()=>{document.documentElement.lang=fr?'fr':'en';$$('[data-fr]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=fr?e.dataset.fr:e.dataset.en});$('#lang').textContent=fr?'EN':'FR';$('#lang').setAttribute('aria-label',fr?'Switch to English':'Passer en français')};
+
+const fresh=location.search==='?download'&&!phone;
+const words=()=>{tr();$('#gt').textContent=fresh?L('Your download has started.','Ton téléchargement est lancé.'):L('Need the file?','Il te faut le fichier ?');$('#dl').textContent=fresh?L('Nothing happening? Click here.','Rien ne se passe ? Clique ici.'):L('Download Manola','Télécharger Manola');$('#got').hidden=phone};
+$('#lang').onclick=()=>{fr=!fr;store.set('lang',fr?'fr':'en');words()};
+$('#copy').onclick=async e=>{const b=e.currentTarget,ok=await copy($('#code').textContent);b.textContent=ok?L('Copied','Copié'):L('Select it','Sélectionne');setTimeout(()=>b.textContent=L('Copy','Copier'),1800)};
+words();
+/* Le fichier part tout seul, une seule fois (recharger la page ne le relance pas). */
+if(fresh){history.replaceState(null,'','guide.html');setTimeout(()=>location.href=$('#dl').href,600)}
+}
+</script>
+</body>
+</html>
