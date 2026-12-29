@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manola for Mac</title>
+<meta name="description" content="Manola puts your music, calls, AirPods and files in the Mac notch, gives you a full-screen lock screen, and turns the edges of your trackpad into controls. Free for macOS 14 or later.">
+<meta property="og:title" content="Manola for Mac">
+<meta property="og:description" content="Make your Mac feel like an iPhone. Free download for macOS 14 or later.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gaspardgrtt.github.io/Manola/img/share.jpg">
+<meta property="og:url" content="https://gaspardgrtt.github.io/Manola/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+:root{color-scheme:light;--ink:#0c0b10;--soft:#5d5a66;--line:#dfdde4;--pale:#f3f2f5;--violet:#5a14e6;--night:#0c0a12;
+ --sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif;
+ --spring:cubic-bezier(.22,1.18,.36,1);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:63px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 var(--sys);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.035em;line-height:1.03;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(42px,5.9vw,86px)}
+h2{font-size:clamp(34px,4.8vw,62px)}
+h3{font-size:19px;letter-spacing:-.015em;line-height:1.3;font-weight:650}
+.g{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+section{padding-block:clamp(76px,10vw,150px)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.45;color:var(--soft);max-width:34em;text-wrap:pretty}
+.small{font-size:14.5px;line-height:1.5;color:var(--soft)}
+
+/* Barre */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+.top .in{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:18px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.brand img{width:32px;height:32px}
+.top nav{display:flex;gap:26px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--soft);padding-block:12px}
+.top nav a:hover{color:var(--ink)}
+.lang{font-size:15px;color:var(--soft);min-width:44px;height:44px}
+.lang:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 26px;border-radius:27px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),background .25s}
+.btn:hover{background:#2a2832}.btn:active{transform:scale(.97)}
+.top .btn{min-height:44px;font-size:15px;padding:0 18px}
+.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:#ece9f2}
+
+/* Ouverture */
+.hero{padding-block:clamp(36px,5vw,72px) 0}
+.intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px clamp(28px,5vw,80px);align-items:end}
+.cta{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.cta .small{margin-top:-6px}
+.stage{padding-top:clamp(34px,4.4vw,60px)}
+
+/* L'écran du Mac : --u = un point de l'écran dessiné */
+.mac{container-type:inline-size;position:relative;background:#060608;border-radius:clamp(18px,2.4vw,32px);padding:clamp(7px,.95vw,12px);box-shadow:0 0 0 1.5px #a9a7b0,0 30px 60px -30px rgba(30,10,70,.45)}
+.scr{--u:calc(100cqw/1180);position:relative;overflow:hidden;border-radius:clamp(12px,1.6vw,21px);aspect-ratio:1180/640;background:#251638 center/cover;color:#fff;font-size:calc(14*var(--u));line-height:1.3;isolation:isolate;user-select:none;-webkit-user-select:none}
+.wall{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.bar{position:absolute;inset:0 0 auto;height:calc(34*var(--u));display:flex;align-items:center;justify-content:space-between;padding:0 calc(20*var(--u));font-weight:500;text-shadow:0 0 calc(8*var(--u)) rgba(0,0,0,.35)}
+.bar span{display:flex;gap:calc(17*var(--u));white-space:nowrap}.bar b{font-weight:700}
+
+/* L'encoche */
+.isl{position:absolute;top:-1px;left:50%;width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));transform:translateX(-50%);background:#000;border-radius:0 0 calc(var(--r)*var(--u)) calc(var(--r)*var(--u));transition:width .55s var(--spring),height .55s var(--spring),border-radius .4s;--w:290;--h:36;--r:13;cursor:pointer;touch-action:pan-y}
+.isl::before,.isl::after{content:"";position:absolute;top:0;width:calc(12*var(--u));height:calc(12*var(--u));background:radial-gradient(circle at 0 100%,transparent 69%,#000 71%)}
+.isl::before{right:calc(100% - .5px)}.isl::after{left:calc(100% - .5px);transform:scaleX(-1)}
+.pg{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;border-radius:inherit}
+.pg.on{opacity:1;visibility:visible;transition-delay:.12s}
+.pg>div{position:absolute;top:calc(38*var(--u));left:0;right:0;padding:calc(4*var(--u)) calc(24*var(--u))}
+.art{border-radius:calc(11*var(--u));object-fit:cover;aspect-ratio:1;flex:none}
+.dim{color:#9b98a5}
+.row{display:flex;align-items:center;gap:calc(14*var(--u))}
+.sp{margin-left:auto}
+.t1{font-size:calc(17*var(--u));font-weight:650;letter-spacing:-.01em}
+.eq{display:flex;align-items:center;gap:calc(2.5*var(--u));height:calc(17*var(--u))}
+.eq i{width:calc(3*var(--u));height:100%;border-radius:9px;background:#d58bff;transform:scaleY(.25);animation:eq 1s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-duration:.7s}.eq i:nth-child(3){animation-duration:.85s}.eq i:nth-child(4){animation-duration:.6s}
+.paused .eq i{animation-play-state:paused}
+@keyframes eq{to{transform:scaleY(1)}}
+.track{height:calc(5*var(--u));border-radius:9px;background:#37343e;overflow:hidden;flex:1}
+.track i{display:block;width:100%;height:100%;background:#fff;border-radius:9px;transform-origin:0;transform:scaleX(var(--p,.38))}
+.ctl{display:flex;justify-content:center;gap:calc(30*var(--u));margin-top:calc(7*var(--u))}
+.ctl button{width:calc(40*var(--u));height:calc(40*var(--u));display:grid;place-items:center}
+.ctl svg{width:calc(26*var(--u));fill:#fff}
+.ic{width:calc(20*var(--u));height:calc(20*var(--u));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hours{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;margin-top:calc(14*var(--u));gap:calc(4*var(--u))}
+.hours .ic{margin:calc(5*var(--u)) auto;display:block}
+.big{font-size:calc(46*var(--u));font-weight:300;letter-spacing:-.04em;line-height:1}
+.ev{display:flex;gap:calc(11*var(--u));align-items:center;padding:calc(7*var(--u)) 0}
+.ev i{width:calc(4*var(--u));height:calc(30*var(--u));border-radius:9px;background:var(--c)}
+.files{display:flex;gap:calc(12*var(--u))}
+.file{width:calc(82*var(--u));text-align:center;font-size:calc(12*var(--u))}
+.file b{display:grid;place-items:center;height:calc(66*var(--u));border-radius:calc(11*var(--u));background:#2a2730 center/cover;margin-bottom:calc(6*var(--u));font-size:calc(15*var(--u))}
+.pill{display:inline-grid;place-items:center;height:calc(32*var(--u));padding:0 calc(15*var(--u));border-radius:99px;background:#2d2a34;font-weight:600;white-space:nowrap}
+.rnd{width:calc(44*var(--u));height:calc(44*var(--u));border-radius:50%;display:grid;place-items:center;background:var(--c)}
+.ava{width:calc(50*var(--u));height:calc(50*var(--u));border-radius:50%;background:#8c6bd8;display:grid;place-items:center;font-weight:650;font-size:calc(19*var(--u))}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:20px auto 0;width:max-content;max-width:100%;padding:4px;border-radius:26px;background:var(--pale)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;height:44px;padding:0 19px;border-radius:22px;font-size:15.5px;font-weight:550;color:var(--soft);transition:color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(20,10,40,.16)}
+.hint{text-align:center;margin-top:14px}
+
+/* Trackpad */
+.pad{background:var(--night);color:#fff}
+.pad .lead,.pad .small{color:#aaa5b8}
+.head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(36px,4.6vw,64px)}
+.duo{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(18px,2.2vw,30px)}
+.laptop{border-radius:26px;overflow:hidden;background:#c9c7ce;display:flex;flex-direction:column}
+.laptop .mac{border-radius:0;box-shadow:none;padding-bottom:16px}
+.laptop .scr{--u:calc(100cqw/720);aspect-ratio:720/330}
+.deck{flex:1;display:grid;place-items:center;padding:clamp(18px,2.6vw,34px) 18px;background:linear-gradient(#b9b7bf,#cfcdd4 14%,#c6c4cb)}
+.tp{position:relative;width:min(100%,520px);aspect-ratio:1.56;border-radius:18px;background:linear-gradient(#d7d5db,#cdcbd2);box-shadow:inset 0 0 0 1px #a3a1aa,inset 0 1px 0 1px #e6e4ea;touch-action:none;cursor:pointer;color:#55525e;font-size:15px;font-weight:550}
+.tp span{position:absolute;pointer-events:none;transition:opacity .3s}
+.tp .l{left:20px;top:50%;transform:translateY(-50%)}.tp .t{top:15px;left:50%;transform:translateX(-50%)}
+.tp .b{bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap}.tp .c{right:20px;top:16px}
+.tp .m{inset:0;display:grid;place-items:center;font-size:17px;color:#2e2b36;text-align:center;padding:0 27%}
+.glow{position:absolute;background:#fff;border-radius:9px;opacity:0;box-shadow:0 0 5px 2px #fff,0 0 22px 7px rgba(140,70,255,.85);transition:opacity .35s;pointer-events:none}
+.glow.on{opacity:1;transition-duration:.08s}
+.dot{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(60,50,80,.22);opacity:0;transition:opacity .3s;pointer-events:none}
+.dot.on{opacity:1}
+.shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.win{position:absolute;left:50%;top:56%;width:calc(330*var(--u));transform:translate(-50%,-50%);border-radius:calc(12*var(--u));overflow:hidden;background:#000;box-shadow:0 calc(14*var(--u)) calc(34*var(--u)) rgba(0,0,0,.4)}
+.win img{width:100%;aspect-ratio:2.1;object-fit:cover}
+.win div{display:flex;align-items:center;gap:calc(10*var(--u));padding:calc(9*var(--u)) calc(12*var(--u));font-size:calc(12*var(--u));font-variant-numeric:tabular-nums}
+.shot{position:absolute;right:calc(18*var(--u));bottom:calc(18*var(--u));width:calc(120*var(--u));border:calc(3*var(--u)) solid #fff;border-radius:calc(8*var(--u));opacity:0;transform:translateX(130%);transition:transform .5s var(--spring),opacity .3s}
+.shot.on{opacity:1;transform:none}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.real{position:relative;border-radius:26px;overflow:hidden;background:#3b08a8;min-height:100%}
+.real video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.real video[src*=corner]{object-position:100% 50%}
+.real.wide{aspect-ratio:1.75;min-height:0;background:#111}.real.wide video{object-position:50% 14%}
+.real p{position:absolute;left:22px;bottom:20px;right:22px;font-size:15px;font-weight:550;color:#fff}
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;align-items:start;margin-top:clamp(26px,3vw,40px)}
+.moves button{text-align:left;padding:18px 0;border-top:1px solid #38333f;color:#aaa5b8;font-size:16px;line-height:1.45;transition:border-color .2s}
+.moves b{display:block;color:#fff;font-size:19px;font-weight:650;letter-spacing:-.015em}
+.moves button:hover,.moves button.on{border-color:#fff}
+
+/* Écran verrouillé */
+.lock .scr{aspect-ratio:1180/700}
+.lock .wall{inset:-4%;width:108%;height:108%;max-width:none;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.09) translate(-1.5%,1.5%)}}
+.veil{position:absolute;inset:0;background:linear-gradient(rgba(25,8,50,.12),rgba(25,8,50,.1) 45%,rgba(15,4,34,.72));z-index:-1}
+.date{position:absolute;top:calc(50*var(--u));left:0;right:0;text-align:center;font-size:calc(22*var(--u));font-weight:600}
+.clock{position:absolute;top:calc(80*var(--u));left:50%;width:calc(400*var(--u));height:calc(150*var(--u));transform:translateX(-50%);touch-action:none;cursor:nwse-resize}
+.clock svg{width:100%;height:100%;overflow:visible;display:block}
+.clock text{font:700 100px var(--sys);fill:rgba(255,255,255,.86);letter-spacing:-3px}
+.clock i{position:absolute;right:calc(-16*var(--u));bottom:calc(-16*var(--u));width:44px;height:44px;margin:-8px;display:grid;place-items:center}
+.clock i::after{content:"";width:18px;height:18px;border:solid #fff;border-width:0 4px 4px 0;border-radius:0 0 12px 0}
+.now{position:absolute;left:calc(44*var(--u));bottom:calc(38*var(--u));width:calc(370*var(--u))}
+.lyr{position:absolute;right:calc(48*var(--u));bottom:calc(42*var(--u));width:calc(430*var(--u));font-size:calc(27*var(--u));font-weight:700;letter-spacing:-.02em;line-height:1.28}
+.lyr p{opacity:.38;transition:opacity .5s;padding:calc(3*var(--u)) 0}.lyr p.on{opacity:1}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(24px,4vw,56px);margin-top:clamp(30px,3.6vw,48px)}
+.notes p{color:var(--soft);margin-top:6px}
+
+/* iPhone */
+.send{background:var(--pale)}
+.send .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px clamp(28px,5vw,80px);align-items:center}
+.send .lead{margin:20px 0 28px}
+.send dl{margin:0;border-top:1px solid #d3d0da}.send dl div{padding:14px 0;border-bottom:1px solid #d3d0da}
+.send dt{font-weight:650}.send dd{margin:2px 0 0;color:var(--soft)}
+.throw{position:relative;padding-bottom:clamp(120px,15vw,190px)}
+.throw .scr{--u:calc(100cqw/720);aspect-ratio:720/440}
+.phone{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:clamp(168px,19vw,226px);aspect-ratio:.6;background:#0a090d;border-radius:34px 34px 30px 30px;padding:8px;box-shadow:0 0 0 1.5px #8d8a96,0 26px 44px -18px rgba(20,5,50,.55)}
+.phone>div{height:100%;border-radius:27px;background:#17151c;color:#fff;padding:36px 12px 14px;display:flex;flex-direction:column;gap:12px;position:relative;text-align:center;font-size:14px;font-weight:550}
+.phone>div::before{content:"";position:absolute;top:9px;left:50%;width:34%;height:17px;margin-left:-17%;border-radius:9px;background:#000}
+.pic{flex:1;min-height:0;position:relative;touch-action:none;cursor:grab;border-radius:14px;width:100%}
+.pic img{width:100%;height:100%;object-fit:cover;border-radius:14px;pointer-events:none}
+.fly{position:fixed;z-index:30;object-fit:cover;border-radius:14px;pointer-events:none}
+
+/* Liste */
+.all{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(24px,4vw,56px);margin-top:clamp(36px,4.6vw,64px)}
+.all h3{padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.all ul{list-style:none;margin:0;padding:0}
+.all li{padding:13px 0;border-bottom:1px solid var(--line);color:var(--soft);font-size:16px;line-height:1.45}
+.all b{color:var(--ink);font-weight:600;display:block}
+
+/* Fonds */
+.walls{padding-top:0}
+.walls ul{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;margin:clamp(28px,3.6vw,48px) 0 0;padding-block:6px;scrollbar-width:none;--e:max(5vw,18px,(100vw - 1240px)/2);padding-inline:var(--e);scroll-padding-left:var(--e)}
+.walls ul::-webkit-scrollbar{display:none}
+.walls li{flex:0 0 clamp(236px,27vw,360px);scroll-snap-align:start}
+.walls li button{width:100%;border-radius:18px;overflow:hidden;position:relative;display:block}
+.walls li img{width:100%;aspect-ratio:1.55;object-fit:cover}
+.walls li button::after{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 0 var(--ink);transition:box-shadow .2s}
+.walls li button[aria-pressed=true]::after{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 1px #fff}
+.walls li button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.wh{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.arr{display:flex;gap:8px}.arr button{width:48px;height:48px;border-radius:50%;background:var(--pale);display:grid;place-items:center}.arr button:hover{background:#e6e4ea}
+.arr svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Vie privée */
+.priv{background:var(--violet);color:#fff}
+.priv .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:36px clamp(24px,4vw,60px)}
+.priv ul{margin:0;padding:0;list-style:none}.priv h3{padding-bottom:12px}
+.priv li{padding:13px 0;border-top:1px solid rgba(255,255,255,.3);line-height:1.45;font-size:16.5px}
+
+/* Installer */
+.steps{list-style:none;margin:clamp(34px,4.4vw,58px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,2.6vw,36px)}
+.pict{height:226px;border-radius:22px;background:var(--pale);display:grid;place-items:center;margin-bottom:20px;overflow:hidden;font-size:13px;line-height:1.35}
+.steps p{color:var(--soft);margin-top:5px}
+.dlg{width:224px;background:#fff;border-radius:16px;padding:18px 16px 14px;text-align:center;box-shadow:0 12px 30px -10px rgba(20,10,40,.35)}
+.dlg img{width:46px;margin:0 auto 8px}.dlg b{display:block;margin-bottom:12px}
+.dlg div,.oa{height:30px;border-radius:9px;background:#e9e7ec;display:grid;place-items:center;font-weight:550}
+.dlg div+div{margin-top:6px}.dlg .go,.oa{background:#0a6cff;color:#fff}
+.drag{display:flex;align-items:center;gap:20px}.drag img{width:78px}.drag svg{width:78px}
+.drag .ar{width:34px;stroke:var(--soft);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.setg{width:250px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 12px 30px -10px rgba(20,10,40,.35)}
+.setg p{margin:0 0 12px;color:var(--ink)}.oa{width:max-content;padding:0 13px;margin-left:auto}
+.ring{box-shadow:0 0 0 4px rgba(90,20,230,.28)}
+.term{margin-top:clamp(40px,5vw,64px);display:grid;gap:20px clamp(24px,4vw,60px);align-items:center;border-top:1px solid var(--line);padding-top:clamp(30px,3.6vw,46px)}
+.term p{color:var(--soft);margin-top:5px}
+.cmd{display:flex;align-items:center;gap:12px;background:var(--night);color:#fff;border-radius:18px;padding:12px 12px 12px 20px}
+.cmd code{flex:1;font:14px/1.5 ui-monospace,"SF Mono",Menlo,monospace;overflow-wrap:anywhere}
+.cmd button{flex:none;height:44px;padding:0 18px;border-radius:12px;background:#2d2937;font-size:15px;font-weight:600;min-width:92px}
+.got{background:#efe9ff;border-radius:18px;padding:16px 20px;margin-top:26px;font-weight:550}
+
+/* Questions */
+.faq{background:var(--pale)}
+.faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:30px clamp(24px,5vw,80px);align-items:start}
+.faq details{border-top:1px solid #d3d0da}.faq details:last-child{border-bottom:1px solid #d3d0da}
+.faq summary{list-style:none;cursor:pointer;padding:19px 0;font-weight:600;font-size:18.5px;letter-spacing:-.012em;display:flex;justify-content:space-between;gap:20px;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:11px;height:11px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:4px 5px 0 0;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(225deg);margin-top:9px}
+.faq details p{padding:0 30px 22px 0;color:var(--soft);max-width:62ch}
+
+/* Fin */
+.end{position:relative;color:#fff;background:#251638;isolation:isolate;padding-block:clamp(110px,15vw,210px);text-align:center}
+.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.end::before{content:"";position:absolute;inset:0;background:rgba(20,6,44,.5);z-index:-1}
+.end p{margin:18px auto 32px;font-size:20px;max-width:32em}
+.end .small{color:#fff;font-size:15px;margin:20px auto 0}
+footer{padding-block:34px;font-size:14.5px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px}
+footer p{flex:1 1 420px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:22px;padding:13px 20px;font-size:15.5px;font-weight:550;opacity:0;pointer-events:none;transition:.35s var(--ease);z-index:40;width:max-content;max-width:calc(100% - 36px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+ .top nav{display:none}
+ .intro,.head,.duo,.send .in,.priv .in,.term,.faq .in{grid-template-columns:minmax(0,1fr)}
+ .all,.notes,.steps{grid-template-columns:minmax(0,1fr)}
+ .moves{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .real{aspect-ratio:1/1.05;min-height:0}
+ .top .in{gap:10px}
+}
+@media(max-width:620px){
+ .hero .scr{--u:calc(100cqw/440);aspect-ratio:440/390}
+ .laptop .scr,.throw .scr{--u:calc(100cqw/440);aspect-ratio:440/300}
+ .lock .scr{--u:calc(100cqw/440);aspect-ratio:440/620}
+ .bar span:first-child{gap:calc(12*var(--u))}.bar .x{display:none}
+ .bar{padding:0 calc(12*var(--u));font-size:calc(12*var(--u))}
+ .isl{max-width:calc(100% - 24*var(--u))}
+ .clock{width:calc(300*var(--u));height:calc(112*var(--u))}
+ .now{left:calc(24*var(--u));right:calc(24*var(--u));width:auto;bottom:calc(24*var(--u))}
+ .lyr{left:calc(24*var(--u));right:calc(24*var(--u));width:auto;bottom:calc(178*var(--u));font-size:calc(24*var(--u))}
+ .cta .btn{width:100%}.cta{align-items:stretch}
+ .hero .tabs{width:auto;max-width:none;margin-inline:calc(-1*max(5vw,18px));border-radius:0;background:none;padding-inline:max(5vw,18px)}
+ .hero .tabs button{background:var(--pale)}.hero .tabs button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+ .cmd{flex-direction:column;align-items:stretch;padding:16px}
+ .arr{display:none}
+ .throw{padding-bottom:190px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="top g"><div class="in">
+ <a class="brand" href="#start"><img src="img/icon.png" alt="" width="32" height="32">Manola</a>
+ <nav aria-label="Main"><a href="#trackpad" data-fr="Trackpad">Trackpad</a><a href="#lock" data-fr="Écran verrouillé">Lock Screen</a><a href="#features" data-fr="Fonctions">Features</a><a href="#install" data-fr="Installer">Install</a><a href="#questions" data-fr="Questions">Questions</a></nav>
+ <button class="lang" id="lang" aria-label="Passer en français">FR</button>
+ <a class="btn" data-get="short" href="#install">Download</a>
+</div></header>
+
+<main id="start">
+<div class="hero">
+ <div class="g"><div class="in intro">
+  <h1 data-fr="Ton Mac, aussi vivant qu'un iPhone.">Make your Mac feel like an iPhone.</h1>
+  <div class="cta">
+   <p class="lead" data-fr="Ta musique, tes appels, tes AirPods et tes fichiers vivent dans l'encoche. L'écran verrouillé prend la pochette du morceau. Et les bords du trackpad servent enfin à quelque chose.">Your music, calls, AirPods and files live in the notch. The lock screen fills with the album cover. And the edges of your trackpad finally do something.</p>
+   <a class="btn" data-get="long" href="#install">Download free for Mac</a>
+   <p class="small" id="under"></p>
+  </div>
+ </div></div>
+ <div class="stage g"><div class="in">
+  <div class="mac"><div class="scr" id="s1">
+   <img class="wall" data-wall src="img/lagoon.jpg" alt="">
+   <div class="bar"><span><b>Finder</b><em class="x" style="font-style:normal" data-fr="Fichier">File</em><em class="x" style="font-style:normal" data-fr="Édition">Edit</em></span><span data-now></span></div>
+   <div class="isl" id="notch"></div>
+  </div></div>
+  <div class="tabs" id="tabs" role="group" aria-label="What the notch shows"></div>
+  <p class="hint small" id="hint"></p>
+ </div></div>
+</div>
+
+<section class="pad g" id="trackpad" style="margin-top:clamp(70px,9vw,130px)"><div class="in">
+ <div class="head">
+  <h2 data-fr="Ton trackpad a des bords. Sers-t'en.">Your trackpad has edges. Use them.</h2>
+  <p class="lead" data-fr="Glisse un doigt le long d'un bord, sans quitter ce que tu fais. Essaie ici : ce trackpad marche.">Slide one finger along an edge without leaving what you're doing. Try it here, this trackpad works.</p>
+ </div>
+ <div class="duo">
+  <div class="laptop">
+   <div class="mac"><div class="scr" id="s2">
+    <img class="wall" src="img/village.jpg" alt="" loading="lazy">
+    <div class="win"><img src="img/powder-s.jpg" alt=""><div><span id="vt">1:24</span><div class="track" style="padding:0"><i id="vp"></i></div><span>4:10</span></div></div>
+    <img class="shot" src="img/village-s.jpg" alt="">
+    <div class="shade" id="shade"></div><div class="flash" id="flash"></div>
+    <div class="isl" id="hud" style="--w:180;--h:32;cursor:default"><div class="pg"><div class="row" style="top:0;height:100%;padding-block:0"><svg class="ic" viewBox="0 0 24 24" id="hi"></svg><div class="track"><i id="hb"></i></div><span id="hv" style="width:2.6em;text-align:right;font-variant-numeric:tabular-nums"></span></div></div></div>
+   </div></div>
+   <div class="deck"><div class="tp" id="tp">
+    <span class="l" data-fr="Volume">Volume</span><span class="t" data-fr="Luminosité">Brightness</span><span class="b" data-fr="Avancer, reculer">Skip back or forward</span><span class="c" data-fr="Coin">Corner</span>
+    <span class="m" id="tpm" data-fr="Glisse le long d'un bord">Slide along an edge</span>
+    <div class="glow" id="glow"></div><div class="dot" id="dot"></div>
+   </div></div>
+  </div>
+  <div class="real"><video id="real" data-loop muted playsinline loop preload="none" poster="video/edge.jpg" src="video/edge.mp4"></video><p data-fr="Le même geste, filmé sur un vrai Mac.">The same gesture, filmed on a real Mac.</p></div>
+ </div>
+ <div class="moves" id="moves">
+  <button data-m="left"><b data-fr="Bord gauche">Left edge</b><span data-fr="Monte ou baisse le son.">Turn the sound up or down.</span></button>
+  <button data-m="top"><b data-fr="Bord du haut">Top edge</b><span data-fr="Règle la luminosité.">Set the brightness.</span></button>
+  <button data-m="bottom"><b data-fr="Bord du bas">Bottom edge</b><span data-fr="Avance ou recule de 5 secondes dans un morceau ou une vidéo.">Skip 5 seconds in a song or a video.</span></button>
+  <button data-m="corner"><b data-fr="Coins">Corners</b><span data-fr="Deux tapes : capture d'écran, pause, verrouiller… tu choisis.">Double-tap for a screenshot, pause, lock. You choose.</span></button>
+ </div>
+</div></section>
+
+<section class="lock g" id="lock"><div class="in">
+ <div class="head">
+  <h2 data-fr="Un écran verrouillé qui suit ta musique.">A lock screen that follows your music.</h2>
+  <p class="lead" data-fr="La pochette remplit l'écran et s'anime quand l'album le permet. Les paroles avancent avec le morceau. Attrape le coin de l'heure et étire-la.">The cover fills the screen, and moves when the album has an animated one. Lyrics keep up with the song. Grab the corner of the clock and stretch it.</p>
+ </div>
+ <div class="mac"><div class="scr">
+  <img class="wall" src="img/palms.jpg" alt="" loading="lazy"><div class="veil"></div>
+  <div class="isl" style="--w:200;--h:34;cursor:default"></div>
+  <p class="date" id="date"></p>
+  <div class="clock" id="clock"><svg viewBox="0 0 270 80" preserveAspectRatio="none" aria-hidden="true"><text x="135" y="76" text-anchor="middle" id="ctime" textLength="262" lengthAdjust="spacingAndGlyphs">9:41</text></svg><i></i></div>
+  <div class="lyr" id="lyr"></div>
+  <div class="now"><div class="row"><img class="art" src="img/palms-s.jpg" alt="" style="width:calc(64*var(--u))"><div><div class="t1">Slow Sun</div><div style="opacity:.8">Manola Sessions</div></div><div class="eq sp"><i></i><i></i><i></i><i></i></div></div><div class="track" style="margin-top:calc(16*var(--u));background:rgba(255,255,255,.3)"><i data-p></i></div></div>
+ </div></div>
+ <div class="notes">
+  <div><h3 data-fr="Il s'ouvre en te voyant">It opens when it sees you</h3><p data-fr="La caméra te reconnaît et le Mac s'ouvre. Elle n'a pas le capteur 3D d'un iPhone, donc une bonne photo de toi pourrait la tromper. Ton mot de passe reste la vraie protection.">The camera recognizes you and your Mac opens. It has no 3D sensor like an iPhone, so a good photo of you could fool it. Your password is still the real protection.</p></div>
+  <div><h3 data-fr="Tes infos sous l'heure">Your day under the clock</h3><p data-fr="Météo, batterie, prochain rendez-vous. Tu choisis ce qui s'affiche, la police, la taille et la couleur.">Weather, battery, next event. You choose what shows, along with the font, size and color.</p></div>
+  <div><h3 data-fr="Ta musique sans te connecter">Music without logging in</h3><p data-fr="Pause, morceau suivant, pochette en plein écran : tout marche écran verrouillé.">Pause, skip and full-screen cover all work while the Mac is locked.</p></div>
+ </div>
+</div></section>
+
+<section class="send g" id="iphone"><div class="in">
+ <div>
+  <h2 data-fr="Pousse une photo. Elle est sur ton Mac.">Swipe a photo up. It's on your Mac.</h2>
+  <p class="lead" data-fr="Sans câble ni menu AirDrop. Scanne un code une fois, ajoute la page à ton écran d'accueil, et c'est prêt.">No cable, no AirDrop menu. Scan a code once, add the page to your Home Screen, and it's ready.</p>
+  <dl>
+   <div><dt data-fr="Photos, vidéos, fichiers">Photos, videos, files</dt><dd data-fr="Ils passent par ton Wi-Fi, pas par un cloud.">They travel over your own Wi-Fi, not through a cloud.</dd></div>
+   <div><dt data-fr="Presse-papiers partagé">Shared clipboard</dt><dd data-fr="Copie sur l'iPhone, colle sur le Mac, et l'inverse.">Copy on iPhone, paste on Mac, and the other way around.</dd></div>
+   <div><dt data-fr="Rien à installer sur l'iPhone">Nothing to install on iPhone</dt><dd data-fr="C'est une page web. L'iPhone et le Mac doivent être sur le même Wi-Fi.">It's a web page. Both devices need to be on the same Wi-Fi.</dd></div>
+  </dl>
+ </div>
+ <div class="throw">
+  <div class="mac"><div class="scr"><img class="wall" src="img/powder.jpg" alt="" loading="lazy"><div class="bar"><span><b>Finder</b></span><span data-now></span></div>
+   <div class="isl" id="rec" style="--w:180;--h:32;cursor:default"><div class="pg"><div class="row"><img class="art" src="img/sunset-s.jpg" alt="" style="width:calc(56*var(--u))"><div><div class="t1" data-fr="Photo reçue">Photo received</div><div class="dim" data-fr="Rangée dans Téléchargements">Saved to Downloads</div></div></div></div></div></div></div>
+  <div class="phone"><div><button class="pic" id="pic" aria-label="Send the photo to the Mac"><img src="img/sunset-s.jpg" alt=""></button><span id="picm" data-fr="Balaie vers le haut">Swipe up</span></div></div>
+ </div>
+</div></section>
+
+<section class="g" id="features"><div class="in">
+ <div class="head" style="margin-bottom:0"><div><h2 data-fr="Et tout ce que tu découvriras après.">And everything you'll find later.</h2>
+ <p class="lead" style="margin-top:18px" data-fr="Tout est en option. Allume ce qui te sert, laisse le reste éteint.">All of it is optional. Turn on what you use, leave the rest off.</p></div>
+ <div class="real wide"><video data-loop muted playsinline loop preload="none" poster="video/notch.jpg" src="video/notch.mp4"></video></div></div>
+ <div class="all" id="all"></div>
+</div></section>
+
+<section class="walls" id="wallpapers">
+ <div class="g"><div class="in wh"><h2 data-fr="Des fonds d'écran peints.">Wallpapers, painted.</h2><div class="arr"><button id="wp" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="wn" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+ <div class="in"><p class="lead" style="margin-top:16px" data-fr="Manola peut repeindre une photo au pinceau, à la taille de ton écran. Choisis-en un : le Mac en haut de la page change aussi.">Manola can repaint a photo with a brush, at your screen's size. Pick one and the Mac at the top of this page changes too.</p></div></div>
+ <ul id="walls" tabindex="0" aria-label="Wallpapers"></ul>
+</section>
+
+<section class="priv g" id="privacy"><div class="in">
+ <h2 data-fr="Ce qui sort de ton Mac, et ce qui n'en sort pas.">What leaves your Mac, and what doesn't.</h2>
+ <div><h3 data-fr="Reste sur ton Mac">Stays on your Mac</h3><ul>
+  <li data-fr="Ton visage, gardé sous forme de nombres et jamais en photo">Your face, kept as numbers and never as a picture</li>
+  <li data-fr="Ta voix quand tu dictes, tes traductions">Your voice when you dictate, your translations</li>
+  <li data-fr="Ton presse-papiers. Les mots de passe ne sont jamais gardés">Your clipboard. Passwords are never kept</li>
+  <li data-fr="Tes fichiers, tes photos, ton agenda">Your files, photos and calendar</li></ul></div>
+ <div><h3 data-fr="Passe par Internet">Goes online</h3><ul>
+  <li data-fr="Le titre et l'artiste, pour trouver paroles et pochettes">Song title and artist, to find lyrics and covers</li>
+  <li data-fr="Ta position arrondie à 1 km, si tu actives la météo">Your location rounded to 1 km, if you use the weather</li>
+  <li data-fr="La recherche de mises à jour">The check for new versions</li>
+  <li data-fr="Un compteur anonyme de Mac actifs, que tu peux couper">An anonymous count of active Macs, which you can turn off</li></ul></div>
+</div></section>
+
+<section class="g" id="install"><div class="in">
+ <h2 data-fr="Installé en deux minutes.">Installed in two minutes.</h2>
+ <p class="lead" style="margin-top:18px" data-fr="La première fois, macOS te demandera de confirmer, parce que Manola n'est pas encore notarisé par Apple. Voici ce que tu verras.">The first time, macOS will ask you to confirm, because Manola isn't notarized by Apple yet. Here is what you'll see.</p>
+ <p class="got" id="got" hidden data-fr="Le téléchargement est lancé. Suis ces trois étapes quand il est fini.">Your download has started. Follow these three steps when it's done.</p>
+ <ol class="steps">
+  <li><div class="pict"><div class="drag"><img src="img/icon.png" alt=""><svg class="ar" viewBox="0 0 34 20"><path d="M2 10h29M23 3l8 7-8 7"/></svg><svg viewBox="0 0 78 66"><path d="M4 12a6 6 0 016-6h17l7 7h34a6 6 0 016 6v5H4z" fill="#3d9fe8"/><rect x="4" y="19" width="70" height="43" rx="6" fill="#62b8f5"/><path d="M39 29l-11 21M39 29l11 21M25 43h28" stroke="#2f86cc" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div></div>
+   <h3 data-fr="Glisse Manola dans Applications">Drag Manola to Applications</h3><p data-fr="Ouvre Manola.dmg dans tes téléchargements, puis fais glisser l'icône.">Open Manola.dmg from your downloads, then drag the icon across.</p></li>
+  <li><div class="pict"><div class="dlg"><img src="img/icon.png" alt=""><b data-fr="« Manola » n'a pas été ouvert">“Manola” Not Opened</b><div class="go ring" data-fr="Terminé">Done</div><div data-fr="Placer dans la corbeille">Move to Trash</div></div></div>
+   <h3 data-fr="Ouvre-le, puis clique sur Terminé">Open it, then click Done</h3><p data-fr="macOS bloque toute app qu'Apple n'a pas vérifiée. C'est normal à cette étape.">macOS stops any app Apple hasn't checked. That's expected at this step.</p></li>
+  <li><div class="pict"><div class="setg"><p data-fr="« Manola » a été bloqué pour protéger votre Mac.">“Manola” was blocked to protect your Mac.</p><div class="oa ring" data-fr="Ouvrir quand même">Open Anyway</div></div></div>
+   <h3 data-fr="Autorise-le une seule fois">Allow it, just once</h3><p data-fr="Réglages Système, Confidentialité et sécurité, tout en bas : Ouvrir quand même. Les mises à jour arrivent ensuite toutes seules.">System Settings, Privacy &amp; Security, scroll down: Open Anyway. Updates then arrive on their own.</p></li>
+ </ol>
+ <div class="term">
+  <div><h3 data-fr="À l'aise avec le Terminal ?">Comfortable with Terminal?</h3><p><span data-fr="Cette ligne télécharge Manola, le copie dans Applications et l'ouvre.">This line downloads Manola, copies it to Applications and opens it.</span> <a href="https://github.com/gaspardgrtt/Manola/releases/latest/download/install.sh" data-fr="Lire le script avant">Read the script first</a>.</p></div>
+  <div class="cmd"><code id="code">curl -fsSL https://github.com/gaspardgrtt/Manola/releases/latest/download/install.sh | bash</code><button id="copy" data-fr="Copier">Copy</button></div>
+ </div>
+</div></section>
+
+<section class="faq g" id="questions"><div class="in">
+ <h2>Questions</h2>
+ <div>
+  <details data-free open><summary data-fr="C'est vraiment gratuit ?">Is it really free?</summary><p data-fr="Oui. Manola est gratuit pendant son lancement, avec toutes ses fonctions, sans compte ni carte bancaire. Une version payante pourra venir plus tard.">Yes. Manola is free during its launch, with every feature, no account and no card. A paid version may come later.</p></details>
+  <details data-paid hidden open><summary data-fr="C'est un abonnement ?">Is it a subscription?</summary><p data-fr="Non. Tu paies une fois et tu le gardes.">No. You pay once and keep it.</p></details>
+  <details><summary data-fr="Mon Mac n'a pas d'encoche, ça marche ?">My Mac has no notch. Does it work?</summary><p data-fr="Oui. Manola dessine la sienne en haut de l'écran, au centre. Tu peux aussi choisir une île flottante.">Yes. Manola draws its own at the top center of your screen. You can also choose a floating island.</p></details>
+  <details><summary data-fr="Quelles apps de musique ?">Which music apps does it work with?</summary><p data-fr="Spotify, Apple Music, Deezer et YouTube, entre autres. Tu peux aussi afficher tes séries et tes films.">Spotify, Apple Music, Deezer and YouTube, among others. You can have shows and movies appear too.</p></details>
+  <details><summary data-fr="Pourquoi macOS affiche-t-il un avertissement ?">Why does macOS show a warning?</summary><p data-fr="Parce que Manola n'est pas passé par la vérification d'Apple, qui demande un compte développeur payant. macOS te laisse décider : tu l'autorises une fois dans Réglages Système. Ensuite, seules les versions signées par Manola peuvent s'installer.">Because Manola hasn't gone through Apple's check, which requires a paid developer account. macOS leaves the choice to you: you allow it once in System Settings. After that, only versions signed by Manola can be installed as updates.</p></details>
+  <details><summary data-fr="Pourquoi demande-t-il des autorisations ?">Why does it ask for permissions?</summary><p data-fr="Chaque fonction demande la sienne quand tu l'actives : la caméra pour le visage et le miroir, le calendrier pour tes rendez-vous, l'accessibilité pour les gestes et les appels. Si tu refuses, seule cette fonction s'arrête.">Each feature asks for its own when you turn it on: the camera for face unlock and the mirror, the calendar for your events, Accessibility for gestures and calls. If you say no, only that feature stays off.</p></details>
+  <details><summary data-fr="Comment je l'enlève ?">How do I remove it?</summary><p data-fr="Quitte Manola depuis son icône dans la barre des menus, puis mets-le à la corbeille depuis Applications.">Quit Manola from its menu bar icon, then move it from Applications to the Trash.</p></details>
+ </div>
+</div></section>
+
+<div class="end g"><img src="img/village.jpg" alt="" loading="lazy">
+ <h2 data-fr="Essaie-le sur ton Mac.">Try it on your own Mac.</h2>
+ <p id="offer"></p>
+ <a class="btn w" data-get="long" href="#install">Download free for Mac</a>
+ <p class="small" data-fr="macOS 14 ou plus récent. Puce Apple et Intel.">macOS 14 or later. Apple silicon and Intel.</p>
+</div>
+</main>
+<footer class="g"><div class="in"><p data-fr="Manola est une app indépendante, sans lien avec Apple. Mac, iPhone, AirPods, AirDrop et FaceTime sont des marques d'Apple Inc. Le morceau et les données des démos sont inventés.">Manola is an independent app, not affiliated with Apple. Mac, iPhone, AirPods, AirDrop and FaceTime are trademarks of Apple Inc. The song and the data in the demos are made up.</p><a href="https://github.com/gaspardgrtt/Manola/releases" data-fr="Toutes les versions">All versions</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ─── Le seul endroit à changer le jour où Manola devient payant ───
+   paid: true, price, buyUrl (lien de paiement). Tous les boutons, prix et questions suivent. */
+const SITE = { paid:false, price:'€6.99', buyUrl:'', dmg:'https://github.com/gaspardgrtt/Manola/releases/latest/download/Manola.dmg', size:'90 MB' };
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ua=navigator.userAgent, phone=/iPhone|iPad|Android/i.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1), mac=/Mac/.test(ua)&&!phone;
+const paid=SITE.paid&&SITE.buyUrl;
+let fr=(store.get('lang')||(navigator.language||'en').slice(0,2))==='fr';
+const L=(e,f)=>fr?f:e;
+
+/* Icônes */
+const I={vol:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 010 6M18 6.500a8 8 0 010 11"/>',
+ sun:'<circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.500 1.500M16.900 16.900l1.500 1.500M5.600 18.400l1.500-1.500M16.900 7.100l1.500-1.500"/>',
+ cloud:'<path d="M7 18a4 4 0 01-.500-7.950A5.500 5.500 0 0117 9.600 4.250 4.250 0 0117 18z" fill="currentColor"/>',
+ moon:'<path d="M19 14.500A7.500 7.500 0 019.500 5a7.500 7.500 0 109.500 9.500z" fill="currentColor"/>',
+ skip:'<path d="M5 6l7 6-7 6zM12 6l7 6-7 6z" fill="currentColor"/>',
+ pods:'<path d="M7 4a3.500 3.500 0 013.500 3.500V20H8v-8.500A3.700 3.700 0 017 4zM17 4a3.500 3.500 0 00-3.500 3.500V20H16v-8.500A3.700 3.700 0 0017 4z" fill="currentColor" stroke="none"/>',
+ tel:'<path d="M6.500 3.500l3 1 1 4-2 2a12 12 0 005 5l2-2 4 1 1 3c0 2-2 3-3 3C10 20 4 14 3.500 6.500c0-1 1-3 3-3z" fill="currentColor" stroke="none"/>'};
+const ic=(n,s='')=>`<svg class="ic" viewBox="0 0 24 24" style="${s}">${I[n]}</svg>`;
+
+/* ── Encoche de l'ouverture ── */
+const eq='<div class="eq sp"><i></i><i></i><i></i><i></i></div>';
+const hours=()=>[['sun',21],['sun',22],['cloud',21],['cloud',19],['moon',17],['moon',16]].map(([i,t],k)=>`<div><span class="dim">${k?(fr?`${15+k} h`:`${3+k} PM`):L('Now','Maint.')}</span>${ic(i,i==='sun'?'color:#ffcf4a':'')}<b>${t}°</b></div>`).join('');
+const pages=[
+ {id:'music',n:['Music','Musique'],w:430,h:192,r:34,html:()=>`<div class="row"><img class="art" src="img/palms-s.jpg" alt="" style="width:calc(62*var(--u))"><div><div class="t1">Slow Sun</div><div class="dim">Manola Sessions</div></div>${eq}</div><div style="top:calc(112*var(--u))"><div class="row" style="gap:calc(10*var(--u));font-size:calc(12*var(--u));font-variant-numeric:tabular-nums"><span class="dim" data-t>1:24</span><div class="track"><i data-p></i></div><span class="dim">3:38</span></div><div class="ctl"><button data-s="-1" aria-label="${L('Previous','Précédent')}"><svg viewBox="0 0 24 24"><path d="M12 6v12l-9-6zM21 6v12l-9-6z"/></svg></button><button data-play aria-label="${L('Pause or play','Pause ou lecture')}"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button data-s="1" aria-label="${L('Next','Suivant')}"><svg viewBox="0 0 24 24"><path d="M3 6v12l9-6zM12 6v12l9-6z"/></svg></button></div></div>`},
+ {id:'weather',n:['Weather','Météo'],w:430,h:204,r:34,html:()=>`<div><div class="row"><span class="big">21°</span>${ic('sun','color:#ffcf4a;width:calc(30*var(--u));height:calc(30*var(--u))')}<div class="sp" style="text-align:right"><b>${L('Sunny','Ensoleillé')}</b><div class="dim">${L('High 23°  Low 14°','Max 23°  Min 14°')}</div></div></div><div class="hours">${hours()}</div></div>`},
+ {id:'calendar',n:['Calendar','Calendrier'],w:430,h:184,r:34,html:()=>`<div><div class="t1" style="margin-bottom:calc(8*var(--u))">${L('Today','Aujourd\'hui')}</div><div class="ev" style="--c:#b06bff"><i></i><div><b>${L('Coffee with Léa','Café avec Léa')}</b><div class="dim">14:30 – 15:15</div></div><span class="pill sp">${L('In 20 min','Dans 20 min')}</span></div><div class="ev" style="--c:#ff9a3d"><i></i><div><b>${L('Dinner','Dîner')}</b><div class="dim">20:00 – 22:00</div></div></div></div>`},
+ {id:'files',n:['Files','Fichiers'],w:430,h:186,r:34,html:()=>`<div><div class="files"><div class="file"><b style="background-image:url(img/sail-s.jpg)"></b>Sail.jpg</div><div class="file"><b style="color:#ff7a6b">PDF</b>Invoice.pdf</div><div class="file"><b style="color:#7db8ff">MP4</b>Clip.mp4</div></div><div class="row" style="gap:calc(8*var(--u));margin-top:calc(11*var(--u))"><span class="pill">AirDrop</span><span class="pill">${L('To iPhone','Vers l\'iPhone')}</span><span class="pill">PDF</span><span class="pill">MP3</span></div></div>`},
+ {id:'call',n:['Calls','Appels'],w:430,h:112,r:34,html:()=>`<div class="row"><div class="ava">L</div><div><div class="t1">Léa</div><div class="dim">${L('iPhone call','Appel iPhone')}</div></div><span class="rnd sp" style="--c:#ff3b30">${ic('tel','transform:rotate(135deg)')}</span><span class="rnd" style="--c:#30c552">${ic('tel')}</span></div>`},
+ {id:'pods',n:['AirPods','AirPods'],w:390,h:100,r:32,html:()=>`<div class="row">${ic('pods','width:calc(38*var(--u));height:calc(38*var(--u))')}<div><div class="t1">AirPods</div><div class="dim">${L('Connected','Connectés')}</div></div><b class="sp" style="font-size:calc(19*var(--u));color:#4bd964">82%</b></div>`}];
+const notch=$('#notch'), tabs=$('#tabs');
+let cur=0, open=true, playing=true, pos=.385;
+const show=()=>{const p=pages[cur];
+ notch.style.cssText=open?`--w:${p.w};--h:${p.h};--r:${p.r}`:'--w:290;--h:36;--r:13';
+ [...notch.children].forEach((e,i)=>{const on=open?i===cur:i===pages.length;e.classList.toggle('on',on);e.inert=!on});
+ [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',open&&i===cur))};
+const build=()=>{notch.innerHTML=pages.map(p=>`<div class="pg">${p.html()}</div>`).join('')+`<div class="pg"><div class="row" style="top:0;height:100%;padding:0 calc(12*var(--u))"><img class="art" src="img/palms-s.jpg" alt="" style="width:calc(23*var(--u));border-radius:calc(6*var(--u))">${eq}</div></div>`;
+ tabs.innerHTML=pages.map((p,i)=>`<button id="tab-${p.id}" data-i="${i}">${p.n[+fr]}</button>`).join('');paintWall();show()};
+const go=i=>{cur=(i+pages.length)%pages.length;open=true;show();const b=tabs.children[cur];if(tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:b.offsetLeft-tabs.offsetLeft-(tabs.clientWidth-b.offsetWidth)/2,behavior:'smooth'})};
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+let sx=null,moved=false,wl=0;
+notch.onpointerdown=e=>{sx=e.clientX;moved=false};
+addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>34){moved=true;go(cur+(e.clientX<sx?1:-1))}sx=null});
+notch.onclick=e=>{if(moved){moved=false;return}
+ const b=e.target.closest('button');
+ if(b){if('play'in b.dataset){playing=!playing;b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 3.500v17l14-8.500z'}"/></svg>`;notch.classList.toggle('paused',!playing)}else pos=0;tick(0);return}
+ open=!open;show()};
+notch.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const n=Date.now();if(Math.abs(e.deltaX)>12&&n-wl>520){wl=n;go(cur+(e.deltaX>0?1:-1))}},{passive:false});
+const mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const tick=d=>{pos=(pos+d/218)%1;$$('[data-p]').forEach(e=>e.style.setProperty('--p',pos));$$('[data-t]').forEach(e=>e.textContent=mmss(pos*218))};
+setInterval(()=>{if(playing&&!document.hidden)tick(1)},1000);
+
+/* ── Trackpad ── */
+const tp=$('#tp'),glow=$('#glow'),dot=$('#dot'),hud=$('#hud');
+const st={left:.42,top:.8,bottom:84};let mode=null,last=0,hid,busy=false;
+const hudShow=(icon,v,t)=>{$('#hi').innerHTML=I[icon];$('#hb').style.setProperty('--p',v);$('#hv').textContent=t;hud.style.cssText='--w:310;--h:42;--r:17;cursor:default';hud.firstElementChild.classList.add('on');clearTimeout(hid);hid=setTimeout(()=>{hud.style.cssText='--w:180;--h:32;cursor:default';hud.firstElementChild.classList.remove('on')},1300)};
+const apply=(m,d)=>{ if(m==='bottom'){st.bottom=Math.min(250,Math.max(0,st.bottom+d*5));$('#vp').style.setProperty('--p',st.bottom/250);$('#vt').textContent=mmss(st.bottom);hudShow('skip',st.bottom/250,(d>0?'+':'−')+'5 s')}
+ else{st[m]=Math.min(1,Math.max(0,st[m]+d));if(m==='top')$('#shade').style.opacity=(1-st.top)*.72;hudShow(m==='top'?'sun':'vol',st[m],Math.round(st[m]*100)+'%')}};
+$('#vp').style.setProperty('--p',84/250);$('#shade').style.opacity=.14;
+const zone=(x,y)=>{const cx=x<.13||x>.87,cy=y<.2||y>.8;if(cx&&cy)return'corner';const e=[['left',x*1.56],['top',y],['bottom',1-y]].sort((p,q)=>p[1]-q[1])[0];return e[1]<.26?e[0]:null};
+const light=(m,a,b)=>{const lo=Math.min(a,b)*100,s=Math.max(3,Math.abs(a-b)*100);glow.style.cssText=m==='left'?`left:2px;width:3px;top:${lo}%;height:${s}%`:`${m}:2px;height:3px;left:${lo}%;width:${s}%`;glow.classList.add('on')};
+const off=()=>{glow.classList.remove('on');dot.classList.remove('on');$$('#moves button').forEach(b=>b.classList.remove('on'))};
+const rv=$('#real'),film=m=>{const f=m==='corner'?'corner':'edge';if(!rv.src.includes(f+'.mp4')){rv.poster=`video/${f}.jpg`;rv.src=`video/${f}.mp4`;if(!calm)rv.play().catch(()=>{})}};
+const mark=m=>{film(m);$$('#moves button').forEach(b=>b.classList.toggle('on',b.dataset.m===m))};
+const place=(x,y)=>{dot.style.left=x*100+'%';dot.style.top=y*100+'%';dot.classList.add('on')};
+let sht;const shoot=(x=.94,y=.08)=>{mark('corner');glow.style.cssText=`left:${x>.5?'auto':'2px'};right:${x>.5?'2px':'auto'};width:16%;height:3px;${y<.5?'top':'bottom'}:2px`;glow.classList.add('on');$('#flash').animate([{opacity:.85},{opacity:0}],{duration:380});const s=$('.shot');s.classList.add('on');clearTimeout(sht);sht=setTimeout(()=>s.classList.remove('on'),2200);setTimeout(off,500)};
+const slide=(m,from,to)=>{const d=to-from;if(m==='left')apply(m,-d*1.15);else if(m==='top')apply(m,d*1.15)};
+let p0=0,acc=0,tap=0,run=0;
+const at=e=>{const r=tp.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+const used=()=>{$('#tpm').style.opacity=0;run++;busy=true};
+tp.onpointerdown=e=>{used();const[x,y]=at(e),z=zone(x,y);place(x,y);try{tp.setPointerCapture(e.pointerId)}catch{}
+ if(z==='corner'){const n=Date.now();if(n-tap<420){tap=0;shoot(x,y)}else tap=n;mode=null;mark(z);return}
+ mode=z;acc=0;p0=last=z==='left'?y:x;mark(z)};
+tp.onpointermove=e=>{if(!e.buttons)return;const[x,y]=at(e);place(x,y);if(!mode)return;const v=mode==='left'?y:x;light(mode,p0,v);
+ if(mode==='bottom'){acc+=v-last;while(Math.abs(acc)>.09){apply('bottom',Math.sign(acc));acc-=Math.sign(acc)*.09}}else slide(mode,last,v);last=v};
+tp.onpointerup=tp.onpointercancel=()=>{mode=null;off()};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const demo=async m=>{const id=++run;mark(m);
+ if(m==='corner'){place(.95,.07);await wait(130);dot.classList.remove('on');await wait(110);place(.95,.07);shoot();return}
+ const up=m==='left'?st.left<.7:m==='top'?st.top<.6:true, a=m==='left'?(up?.78:.26):(up?.26:.78), b=m==='left'?(up?.3:.74):(up?.74:.3);let prev=a,ac=0;const t0=performance.now(),D=calm?1:1100;
+ await new Promise(done=>{const f=t=>{if(id!==run)return done();const k=Math.min(1,(t-t0)/D),v=a+(b-a)*(k*k*(3-2*k));place(m==='left'?.03:v,m==='left'?v:m==='top'?.04:.96);light(m,a,v);
+  if(m==='bottom'){ac+=v-prev;while(Math.abs(ac)>.09){apply('bottom',Math.sign(ac));ac-=Math.sign(ac)*.09}}else slide(m,prev,v);prev=v;k<1?requestAnimationFrame(f):done()};requestAnimationFrame(f)});
+ await wait(250);if(id===run)off()};
+$('#moves').onclick=e=>{const b=e.target.closest('button');if(b){busy=true;$('#tpm').style.opacity=0;demo(b.dataset.m)}};
+const ioT=new IntersectionObserver(e=>{if(e[0].isIntersecting){ioT.disconnect();if(!busy&&!calm)setTimeout(()=>{if(!busy)demo('left')},500)}},{threshold:.7});ioT.observe(tp);
+
+/* ── Écran verrouillé ── */
+const lines=[['The light comes in','La lumière entre'],['slow across the floor','doucement sur le sol'],['nobody calls','personne n\'appelle'],['nobody has to go','personne ne doit partir']];
+let li=1;const lyr=()=>{$('#lyr').innerHTML=lines.map((l,i)=>`<p class="${i===li?'on':''}">${l[+fr]}</p>`).join('')};
+setInterval(()=>{if(document.hidden)return;li=(li+1)%lines.length;[...$('#lyr').children].forEach((p,i)=>p.classList.toggle('on',i===li))},2800);
+const clk=$('#clock');let cd=null;
+clk.onpointerdown=e=>{cd=[e.clientX,e.clientY,clk.offsetWidth,clk.offsetHeight];try{clk.setPointerCapture(e.pointerId)}catch{}};
+clk.onpointermove=e=>{if(!cd)return;const P=clk.parentElement;clk.style.width=Math.max(P.offsetWidth*.2,Math.min(P.offsetWidth*.86,cd[2]+(e.clientX-cd[0])*2))+'px';clk.style.height=Math.max(P.offsetHeight*.1,Math.min(P.offsetHeight*(innerWidth<=620?.36:.44),cd[3]+e.clientY-cd[1]))+'px'};
+clk.onpointerup=clk.onpointercancel=()=>cd=null;
+clk.ondblclick=()=>clk.style.width=clk.style.height='';
+addEventListener('resize',clk.ondblclick);
+const time=()=>{const d=new Date(),lo=fr?'fr-FR':'en-US',h=fr?d.getHours():(d.getHours()%12||12),t=`${h}:${String(d.getMinutes()).padStart(2,'0')}`;
+ $('#ctime').textContent=t;$('#date').textContent=d.toLocaleDateString(lo,{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase());
+ $$('[data-now]').forEach(e=>e.textContent=d.toLocaleDateString(lo,{weekday:'short',day:'numeric',month:'short'})+'  '+t)};
+setInterval(time,5000);
+
+/* ── iPhone vers Mac ── */
+const pic=$('#pic'),rec=$('#rec');let py=null,sent=false;
+const send=()=>{if(sent)return;sent=true;const a=pic.firstElementChild.getBoundingClientRect(),b=rec.getBoundingClientRect(),c=new Image();c.src='img/sunset-s.jpg';c.className='fly';c.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;document.body.append(c);pic.firstElementChild.style.opacity=0;
+ const s=Math.max(.12,b.height/a.height),dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+ c.animate([{transform:'none'},{transform:`translate(${dx*.6}px,${dy*.75}px) scale(${(1+s)/2.4})`,offset:.6},{transform:`translate(${dx}px,${dy}px) scale(${s})`,opacity:.2}],{duration:calm?1:620,easing:'cubic-bezier(.45,.05,.3,1)'}).onfinish=()=>{c.remove();rec.style.cssText='--w:330;--h:112;--r:28;cursor:default';rec.firstElementChild.classList.add('on');
+  setTimeout(()=>{rec.style.cssText='--w:180;--h:32;cursor:default';rec.firstElementChild.classList.remove('on');const im=pic.firstElementChild;im.style.transform='';im.style.opacity=1;if(!calm)im.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:350});sent=false},2600)}};
+pic.onpointerdown=e=>{py=e.clientY;try{pic.setPointerCapture(e.pointerId)}catch{}};
+pic.onpointermove=e=>{if(py===null||sent)return;const d=Math.min(0,e.clientY-py);pic.firstElementChild.style.transform=`translateY(${d}px)`;if(d<-60){py=null;send()}};
+pic.onpointerup=pic.onpointercancel=()=>{py=null;if(!sent)pic.firstElementChild.style.transform=''};
+pic.onclick=send;
+
+/* ── Liste des fonctions ── */
+const feats=[[['In the notch','Dans l\'encoche'],[
+ [['Calls','Appels'],['Answer, decline or hang up iPhone and FaceTime calls.','Réponds, refuse ou raccroche, iPhone et FaceTime.']],
+ [['Clipboard','Presse-papiers'],['Your last 20 copies, one click to use them again.','Tes 20 dernières copies, un clic pour les reprendre.']],
+ [['Camera mirror','Miroir'],['A quick look at yourself before a call.','Un coup d\'œil avant un appel.']],
+ [['Join a meeting','Rejoindre une réunion'],['A button for Zoom, Meet and Teams just before it starts.','Un bouton pour Zoom, Meet et Teams juste avant.']],
+ [['Teleprompter','Prompteur'],['Your text scrolls right under the camera.','Ton texte défile juste sous la caméra.']],
+ [['Timer and quick notes','Minuteur et notes'],['Always one swipe away.','Toujours à un geste.']]]],
+[['For sound and words','Le son et les mots'],[
+ [['Live lyrics','Paroles en direct'],['On the desktop and the lock screen, in time with the song.','Sur le bureau et l\'écran verrouillé, en rythme.']],
+ [['Equalizer','Égaliseur'],['Adjust the lows and highs of your music.','Règle les graves et les aigus de ta musique.']],
+ [['Audio output','Sortie audio'],['Switch between speakers and headphones in one click.','Passe des enceintes au casque en un clic.']],
+ [['Dictation','Dictée'],['Hold a key and talk. The text appears at your cursor.','Tiens une touche et parle. Le texte arrive au curseur.']],
+ [['Translation','Traduction'],['Select text in any app and translate it offline. macOS 15 or later.','Sélectionne un texte et traduis-le hors ligne. macOS 15 ou plus récent.']],
+ [['Convert files','Convertir'],['Drop a file on the notch to get a PDF, an MP4 or an MP3.','Dépose un fichier sur l\'encoche pour un PDF, un MP4 ou un MP3.']]]],
+[['On the desktop','Sur le bureau'],[
+ [['Widgets','Widgets'],['Clock, player, weather, calendar, photo, a spinning record.','Horloge, lecteur, météo, agenda, photo, vinyle qui tourne.']],
+ [['Launchpad is back','Le retour du Launchpad'],['Pinch with four fingers to see all your apps.','Pince à quatre doigts pour voir toutes tes apps.']],
+ [['Volume your way','Le volume à ta façon'],['On the left, on the right, or in the notch.','À gauche, à droite ou dans l\'encoche.']],
+ [['Snow','Neige'],['It settles on your widgets. Sweep it off with the pointer.','Elle se pose sur tes widgets. Balaie-la avec la souris.']],
+ [['Storage','Stockage'],['See what takes up space and clear it safely.','Vois ce qui prend de la place et fais le ménage.']],
+ [['Claude Code','Claude Code'],['See when it\'s working and when it\'s done.','Vois quand il travaille et quand il a fini.']]]]];
+const list=()=>$('#all').innerHTML=feats.map(([h,it])=>`<div><h3>${h[+fr]}</h3><ul>${it.map(([a,b])=>`<li><b>${a[+fr]}</b>${b[+fr]}</li>`).join('')}</ul></div>`).join('');
+
+/* ── Fonds d'écran ── */
+const W=[['palms','Palm trees','Palmiers'],['lagoon','Lagoon','Lagon'],['powder','Powder','Poudreuse'],['chalet','Chalet','Chalet'],['pool','Pool','Piscine'],['village','Village at night','Village la nuit'],['sail','Sailboat','Voilier'],['sunset','Snow at sunset','Neige au couchant']];
+let wall='lagoon';
+function paintWall(){$$('[data-wall]').forEach(e=>{const s=`img/${wall}.jpg`;if(e.getAttribute('src')!==s)e.src=s});$$('#walls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===wall))}
+const ul=$('#walls');
+const walls=()=>{ul.innerHTML=W.map(w=>`<li><button data-w="${w[0]}" aria-label="${w[1+ +fr]}"><img src="img/${w[0]}-s.jpg" alt="" loading="lazy" width="520" height="336"></button></li>`).join('')};
+ul.onclick=e=>{const b=e.target.closest('button');if(b){wall=b.dataset.w;paintWall();toast(L('Wallpaper changed at the top of the page','Fond changé en haut de la page'))}};
+const by=d=>ul.scrollBy({left:d*(ul.firstElementChild.offsetWidth+14),behavior:calm?'auto':'smooth'});
+$('#wp').onclick=()=>by(-1);$('#wn').onclick=()=>by(1);
+ul.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();by(d)}};
+
+/* ── Vidéos : chargées et lues seulement à l'écran ── */
+const ioV=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.25});
+if(!calm)$$('video[data-loop]').forEach(v=>ioV.observe(v));
+
+/* ── Boutons : télécharger sur Mac, envoyer vers le Mac sur téléphone ── */
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3400)};
+const copy=async s=>{try{await navigator.clipboard.writeText(s);return true}catch{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}};
+const here=location.href.split('#')[0];
+const share=async()=>{if(navigator.share){try{await navigator.share({title:'Manola',url:here});return}catch(e){if(e.name==='AbortError')return}}
+ toast(await copy(here)?L('Link copied. Paste it in a message to yourself, then open it on your Mac.','Lien copié. Envoie-le-toi, puis ouvre-le sur ton Mac.'):here)};
+$$('[data-get]').forEach(a=>{a.href=phone?'#':paid?SITE.buyUrl:SITE.dmg;a.onclick=e=>{if(phone){e.preventDefault();share();return}if(!paid){$('#got').hidden=false;setTimeout(()=>$('#install').scrollIntoView(),700)}}});
+$('#copy').onclick=async e=>{const b=e.currentTarget,ok=await copy($('#code').textContent);b.textContent=ok?L('Copied','Copié'):L('Select it','Sélectionne');setTimeout(()=>b.textContent=L('Copy','Copier'),1800)};
+$$('[data-free]').forEach(e=>e.hidden=paid);$$('[data-paid]').forEach(e=>e.hidden=!paid);
+
+/* ── Langue ── */
+const words=()=>{document.documentElement.lang=fr?'fr':'en';
+ $$('[data-fr]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=fr?e.dataset.fr:e.dataset.en});
+ $('#lang').textContent=fr?'EN':'FR';$('#lang').setAttribute('aria-label',fr?'Switch to English':'Passer en français');
+ $$('[data-get=long]').forEach(a=>a.textContent=phone?L('Send it to my Mac','L\'envoyer sur mon Mac'):paid?L(`Get Manola, ${SITE.price}`,`Obtenir Manola, ${SITE.price}`):L('Download free for Mac','Télécharger gratuitement'));
+ $$('[data-get=short]').forEach(a=>a.textContent=phone?L('Send to Mac','Vers mon Mac'):paid?SITE.price:L('Download','Télécharger'));
+ const req=L('macOS 14 or later, Apple silicon or Intel','macOS 14 ou plus récent, puce Apple ou Intel');
+ $('#under').textContent=phone?paid?L('Manola runs on Mac. Share this page by AirDrop and open it there.','Manola marche sur Mac. Partage cette page par AirDrop et ouvre-la dessus.'):L('Manola is free and runs on Mac. Share this page by AirDrop and open it there.','Manola est gratuit et marche sur Mac. Partage cette page par AirDrop et ouvre-la dessus.'):mac?`${req}. ${fr?SITE.size.replace('MB','Mo'):SITE.size}.`:L('You\'ll need a Mac with '+req+'.','Il te faut un Mac avec '+req+'.');
+ $('#hint').textContent=phone?L('Tap the notch to open or close it. Swipe inside it to change page.','Touche l\'encoche pour l\'ouvrir ou la fermer. Balaie dedans pour changer de page.'):L('Click the notch to open or close it. Swipe inside it to change page.','Clique sur l\'encoche pour l\'ouvrir ou la fermer. Balaie dedans pour changer de page.');
+ $('#offer').textContent=paid?L(`${SITE.price}, once. No subscription.`,`${SITE.price}, une fois. Sans abonnement.`):L('Free during the launch. Every feature, no account, no card.','Gratuit pendant le lancement. Toutes les fonctions, sans compte ni carte.');
+ build();list();lyr();walls();paintWall();time();tick(0)};
+$('#lang').onclick=()=>{fr=!fr;store.set('lang',fr?'fr':'en');words()};
+words();
+}
+</script>
+</body>
+</html>
