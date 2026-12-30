@@ -29,65 +29,97 @@ h3{font-size:20px;letter-spacing:-.018em;line-height:1.3;font-weight:650}
 .lang{font-size:15px;color:var(--soft);min-width:44px;height:44px}.lang:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:28px;background:var(--ink);color:#fff;font-weight:600;font-size:17.5px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),background .25s}
 .btn:hover{background:#2b2933}.btn:active{transform:scale(.97)}
-footer{padding-block:28px 34px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 28px}footer p{flex:1 1 420px}
 
-main{max-width:1200px;margin-inline:auto}
-.hd{padding-block:clamp(20px,4vw,48px) 0}.hd p{color:var(--soft);font-size:19px;margin-top:14px;max-width:36em;text-wrap:pretty}
-.hd h1{font-size:clamp(38px,5.4vw,68px);letter-spacing:-.045em;line-height:1.02;font-weight:700}
-.got{background:var(--pale);border-radius:18px;padding:16px 20px;margin-top:26px;width:max-content;max-width:100%}
-.steps{list-style:none;margin:clamp(34px,4.4vw,58px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,2.6vw,36px)}
-.pict{height:226px;border-radius:22px;background:var(--pale);display:grid;place-items:center;margin-bottom:20px;overflow:hidden;font-size:13px;line-height:1.35}
-.steps p{color:var(--soft);margin-top:5px}
-.dlg{width:224px;background:#fff;border-radius:16px;padding:18px 16px 14px;text-align:center;box-shadow:0 12px 30px -10px rgba(20,10,40,.35)}
-.dlg img{width:46px;margin:0 auto 8px}.dlg b{display:block;margin-bottom:12px}
-.dlg div,.oa{height:30px;border-radius:9px;background:#e9e7ec;display:grid;place-items:center;font-weight:550}
-.dlg div+div{margin-top:6px}.dlg .go,.oa{background:#0a6cff;color:#fff}
-.drag{display:flex;align-items:center;gap:20px}.drag img{width:78px}.drag svg{width:78px}
-.drag .ar{width:34px;stroke:var(--soft);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.setg{width:250px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 12px 30px -10px rgba(20,10,40,.35)}
-.setg p{margin:0 0 12px;color:var(--ink)}.oa{width:max-content;padding:0 13px;margin-left:auto}
-.ring{box-shadow:0 0 0 4px rgba(90,20,230,.28)}
-.cmd{display:flex;align-items:center;gap:12px;background:var(--night);color:#fff;border-radius:18px;padding:12px 12px 12px 20px}
-.cmd code{flex:1;font:14px/1.5 ui-monospace,"SF Mono",Menlo,monospace;overflow-wrap:anywhere}
-.cmd button{flex:none;height:44px;padding:0 18px;border-radius:12px;background:#2d2937;font-size:15px;font-weight:600;min-width:92px}
+body{background:#ededee}
+/* Noir et blanc : cartes blanches, fond à peine plus foncé */
+.top img{width:38px;height:38px}.top .brand{font-size:19px}.top .lang{margin-left:auto;text-align:right}
+.hd{text-align:center;padding-top:clamp(26px,4vw,56px)}
+.hd h1{font-size:clamp(40px,5.6vw,76px);letter-spacing:-.05em;line-height:1;font-weight:730;text-wrap:balance}
+.hd p{color:var(--soft);font-size:19px;margin:18px auto 0;max-width:35em;text-wrap:balance}
+.hd .got{width:max-content;max-width:100%;margin-top:26px;padding:13px 24px;border-radius:26px;background:var(--ink);color:#fff!important;font-size:16px}.got a{text-underline-offset:4px;color:#d3d2d8}
+.steps,.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.steps{list-style:none;margin:clamp(38px,4.4vw,60px) 0 0;padding:0}
+.steps>li,.trio>div{background:#fff;border-radius:32px;overflow:hidden}
+.desk{height:336px;position:relative;display:grid;place-items:center;font-size:13px;line-height:1.35;color:#1c1b20;user-select:none;-webkit-user-select:none}
+.steps h3{font-size:20px;letter-spacing:-.022em;padding:0 28px}.steps li>p{color:var(--soft);margin-top:6px;padding:0 28px 30px;text-wrap:pretty}
+.win{background:#fff;border-radius:24px;box-shadow:0 0 0 1px rgba(0,0,0,.09),0 22px 44px -14px rgba(0,0,0,.24)}
+.lights{display:flex;gap:8px}.lights i{width:12px;height:12px;border-radius:50%;background:#d4d3d9}
+/* 1 : l'image disque */
+.dmg{width:min(316px,88%)}.dmg header{display:flex;align-items:center;gap:14px;padding:15px 16px;font-weight:650;font-size:14px}
+.dmg>div{display:grid;grid-template-columns:1fr 1fr;padding:22px 14px 26px;position:relative;text-align:center;font-size:12.5px}
 
-.two{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(28px,5vw,72px);margin-block:clamp(52px,6vw,84px)}
-.two h2{font-size:clamp(25px,2.6vw,32px)}.two>div>p{color:var(--soft);margin:10px 0 18px}
-.two ol{margin:0;padding-left:1.25em;color:var(--soft)}.two li{padding:7px 0 7px 4px}
-.two dl{margin:0}.two dl div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid var(--line)}.two dd{margin:0;font-weight:600;white-space:nowrap}
-.cmd{--night:#0b0a0e}
-@media(max-width:900px){.steps,.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.cmd{flex-direction:column;align-items:stretch;padding:16px}}
+.dmg svg.apps{display:block}.dmg img{width:82px;height:82px;margin:0 auto 8px}.dmg .apps{width:92px;height:92px;margin:-5px auto 3px}
+.fly{position:relative}.fly .ghost{position:absolute;left:0;right:0;top:0;z-index:2;animation:drag 4.6s infinite}
+.fly>img:first-child{opacity:.32}
+.cur{position:absolute;width:21px;z-index:3;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+.ghost .cur{left:58%;top:50px}
+@keyframes drag{0%,14%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.5,0,.15,1)}52%,62%{transform:translate(100%,2px);opacity:1}72%{transform:translate(100%,2px) scale(.5);opacity:0}73%{transform:none;opacity:0}86%,100%{transform:none;opacity:1}}
+/* 2 : l'alerte de macOS */
+.alert{width:min(272px,84%);padding:20px 18px 18px}.alert>img{width:54px;height:54px;margin:0 0 12px -3px}.alert b{display:block;font-size:14px;font-weight:680}.alert p{margin:6px 0 17px;line-height:1.38;color:#3b3a40}
+.pill{height:32px;border-radius:16px;background:#e8e7eb;display:grid;place-items:center;font-weight:550;position:relative;white-space:nowrap}.pill+.pill{margin-top:8px}.pill.go{background:var(--ink);color:#fff}.pill .cur{left:62%;top:15px}
+/* 3 : les Réglages Système, coupés par le bord */
+.sys{position:absolute;left:26px;right:-40px;top:36px;height:266px;display:grid;grid-template-columns:78px minmax(0,1fr);overflow:hidden;border-radius:26px}
+.side{background:#f4f4f6;padding:17px 0 0 15px}.side .lights{gap:7px;margin-bottom:21px}.side .lights i{width:11px;height:11px}
+.side u{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;margin:0 0 11px 10px;color:#6f6d78;background:#dcdbe1;text-decoration:none}.side svg{width:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.side u:last-child{background:var(--ink);color:#fff}
+.pane{padding:19px 58px 18px 18px}.pane>b{font-size:15px;font-weight:680;display:block}.pane h4{margin:26px 0 9px;font-size:13px;font-weight:680}
+.box{background:#f4f3f7;border-radius:15px;padding:13px 14px}.box p{color:#1c1b20}.box .pill{width:max-content;padding:0 15px;margin-top:12px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.14),0 1px 2px rgba(0,0,0,.1)}
+
+/* Dessous */
+main.low{max-width:none}
+.stuck{margin:18px var(--e);padding:clamp(28px,3.6vw,50px);background:var(--ink);color:#fff;border-radius:32px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:30px clamp(28px,5vw,72px);align-items:center}
+.low h2{font-size:clamp(28px,3vw,40px)}.low p{color:var(--soft);margin-top:12px;text-wrap:pretty}.stuck p{color:#b6b4be}
+.term{background:#211f27;border-radius:22px;overflow:hidden}
+.term header{display:flex;align-items:center;gap:14px;padding:12px 12px 12px 18px;font-size:14px;font-weight:600;color:#a9a6b3}.term .lights i{background:#4b4853}.term button{margin-left:auto;height:44px;padding:0 20px;border-radius:22px;background:#fff;color:var(--ink);font-size:15px;font-weight:600;min-width:98px}
+.term code{display:block;padding:10px 20px 28px;font:15px/1.6 ui-monospace,"SF Mono",Menlo,monospace;overflow-wrap:anywhere}.term code::before{content:"% ";color:#8d8a97}
+.trio{margin-bottom:clamp(50px,6vw,90px)}.trio>div{padding:30px 28px 20px}
+.trio h2{font-size:27px;letter-spacing:-.03em}.trio>div>p{min-height:3em}
+.trio ol{list-style:none;counter-reset:n;margin:18px 0 0;padding:0}.trio li{counter-increment:n;display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}.trio li::before{content:counter(n);font-weight:700;width:.8em;flex:none}
+.trio dl{margin:18px 0 0}.trio dl div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}.trio dt{font-weight:600}.trio dd{margin:0;color:var(--soft);text-align:right}
+kbd{display:inline-grid;place-items:center;min-width:28px;height:28px;margin-left:4px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px #d9d7df,0 2px 0 #d0ced7;font:600 14px var(--sys);color:var(--ink)}
+footer{padding-top:30px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);text-align:center;overflow:hidden}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px clamp(18px,3vw,38px)}footer nav a{font-size:16px;font-weight:600;color:var(--ink);text-decoration:none;padding:10px 0}footer nav a:hover{text-decoration:underline;text-underline-offset:4px}
+footer p{max-width:calc(74ch + 2*var(--e));margin:14px auto 0;text-wrap:balance}
+.giant{height:.68em;margin-top:.16em;font-size:min(29vw,470px);font-weight:750;letter-spacing:-.065em;line-height:1;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-mask:linear-gradient(#000 25%,transparent 98%);mask:linear-gradient(#000 25%,transparent 98%)}
+.giant span{display:inline-block;padding:0 .08em;margin-top:-.12em;background:linear-gradient(90deg,#685cf5,#a95cf0 34%,#e060b4 66%,#ff8c68);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+footer{border:0}.giant span{background:linear-gradient(#0b0a0e,#0b0a0e);-webkit-background-clip:text;background-clip:text}
+@media(max-width:1020px){.steps{grid-template-columns:minmax(0,1fr);gap:14px}.stuck,.trio{grid-template-columns:minmax(0,1fr)}.trio>div>p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.fly .ghost{animation:none}}
+.wait{opacity:0;translate:0 34px}.giant.wait{translate:none}
+@media print{.wait{opacity:1;translate:none}}
 </style>
 </head>
 <body>
-<header class="top g"><a class="brand" href="./"><img src="img/icon.png" alt="" width="34" height="34">Manola</a><button class="lang" id="lang">FR</button></header>
-<main style="max-width:none" class="g">
+<header class="top g"><a class="brand" href="./"><img src="img/icon.png" alt="" width="38" height="38">Manola</a><button class="lang" id="lang">FR</button></header>
+<div class="g">
  <div class="hd"><h1 data-fr="Installe Manola en trois étapes.">Install Manola in three steps.</h1>
  <p data-fr="La première fois, macOS te demande de confirmer, parce que Manola n'est pas encore vérifié par Apple. Voici ce que tu verras.">The first time, macOS asks you to confirm, because Apple hasn't checked Manola yet. Here is what you'll see.</p>
- <p class="got" id="got" style="font-size:16px;color:var(--ink)"><b id="gt"></b> <a href="https://github.com/gaspardgrtt/Manola/releases/latest/download/Manola.dmg" id="dl"></a></p></div>
+ <p class="got" id="got"><b id="gt"></b> <a href="https://github.com/gaspardgrtt/Manola/releases/latest/download/Manola.dmg" id="dl"></a></p></div>
  <ol class="steps">
-  <li><div class="pict"><div class="drag"><img src="img/icon.png" alt=""><svg class="ar" viewBox="0 0 34 20"><path d="M2 10h29M23 3l8 7-8 7"/></svg><svg viewBox="0 0 78 66"><path d="M4 12a6 6 0 016-6h17l7 7h34a6 6 0 016 6v5H4z" fill="#3d9fe8"/><rect x="4" y="19" width="70" height="43" rx="6" fill="#62b8f5"/><path d="M39 29l-11 21M39 29l11 21M25 43h28" stroke="#2f86cc" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div></div>
-   <h3 data-fr="Glisse Manola dans Applications">Drag Manola to Applications</h3><p data-fr="Ouvre Manola.dmg dans tes téléchargements, puis fais glisser l'icône.">Open Manola.dmg from your downloads, then drag the icon across.</p></li>
-  <li><div class="pict"><div class="dlg"><img src="img/icon.png" alt=""><b data-fr="« Manola » n'a pas été ouvert">“Manola” Not Opened</b><div class="go ring" data-fr="Terminé">Done</div><div data-fr="Placer dans la corbeille">Move to Trash</div></div></div>
-   <h3 data-fr="Ouvre-le, puis clique sur Terminé">Open it, then click Done</h3><p data-fr="macOS bloque toute app qu'Apple n'a pas vérifiée. C'est normal à cette étape.">macOS stops any app Apple hasn't checked. That's expected at this step.</p></li>
-  <li><div class="pict"><div class="setg"><p data-fr="« Manola » a été bloqué pour protéger votre Mac.">“Manola” was blocked to protect your Mac.</p><div class="oa ring" data-fr="Ouvrir quand même">Open Anyway</div></div></div>
-   <h3 data-fr="Autorise-le une seule fois">Allow it, just once</h3><p data-fr="Réglages Système, Confidentialité et sécurité, tout en bas : Ouvrir quand même. Les mises à jour arrivent ensuite toutes seules.">System Settings, Privacy &amp; Security, scroll down: Open Anyway. Updates then arrive on their own.</p></li>
+  <li><div class="desk" aria-hidden="true"><div class="win dmg"><header><span class="lights"><i></i><i></i><i></i></span>Manola</header><div><div class="fly"><img src="img/icon.png" alt=""><span class="ghost"><img src="img/icon.png" alt=""><svg class="cur" viewBox="0 0 21 30" aria-hidden="true"><path d="M2 2v22l5.200-4.800 3.500 8 3.900-1.700-3.500-7.900H18z" fill="#000" stroke="#fff" stroke-width="1.800" stroke-linejoin="round"/></svg></span>Manola</div><div><svg class="apps" viewBox="0 0 92 92"><defs><linearGradient id="fa" x2="0" y2="1"><stop stop-color="#4b4a52"/><stop offset="1" stop-color="#1b1a20"/></linearGradient></defs><path d="M8 24a7 7 0 017-7h18c3 0 4.500 1 6.500 3l3 3H77a7 7 0 017 7v12H8z" fill="#2b2a31"/><rect x="8" y="29" width="76" height="49" rx="7.500" fill="url(#fa)"/><path d="M8 37a7.500 7.500 0 017.500-7.500h61A7.500 7.500 0 0184 37" fill="none" stroke="#fff" stroke-opacity=".28"/><path d="M47.500 41L36 64M44.500 41L56 64M33.500 57h25" stroke="#fff" stroke-width="4.200" stroke-linecap="round" fill="none"/></svg>Applications</div></div></div></div>
+   <h3 data-fr="1. Glisse Manola dans Applications">1. Drag Manola to Applications</h3><p data-fr="Ouvre Manola.dmg dans tes téléchargements, puis fais glisser l'icône sur le dossier.">Open Manola.dmg from your downloads, then drag the icon onto the folder.</p></li>
+  <li><div class="desk" aria-hidden="true"><div class="win alert"><img src="img/icon.png" alt=""><b data-fr="« Manola » n'a pas été ouvert">“Manola” Not Opened</b><p data-fr="Apple n'a pas pu confirmer que « Manola » ne contenait pas de logiciel malveillant.">Apple could not verify “Manola” is free of malware.</p><div class="pill go"><span data-fr="Terminé">Done</span><svg class="cur" viewBox="0 0 21 30" aria-hidden="true"><path d="M2 2v22l5.200-4.800 3.500 8 3.900-1.700-3.500-7.900H18z" fill="#000" stroke="#fff" stroke-width="1.800" stroke-linejoin="round"/></svg></div><div class="pill" data-fr="Placer dans la corbeille">Move to Trash</div></div></div>
+   <h3 data-fr="2. Ouvre-le, puis clique sur Terminé">2. Open it, then click Done</h3><p data-fr="macOS affiche ce message pour toute app qu'Apple n'a pas vérifiée. C'est normal à cette étape.">macOS shows this for any app Apple hasn't checked. That's expected at this step.</p></li>
+  <li><div class="desk" aria-hidden="true"><div class="win sys"><div class="side"><span class="lights"><i></i><i></i><i></i></span><u><svg viewBox="0 0 24 24"><path d="M4 10a12 12 0 0116 0M7 13.500a7.500 7.500 0 0110 0M10.200 17a3 3 0 013.600 0"/></svg></u><u><svg viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0112 0v5.500l1.500 1.500h-15zM10.500 20.500h3"/></svg></u><u><svg viewBox="0 0 24 24"><path d="M19 14.500A8 8 0 119.500 5a6.500 6.500 0 009.500 9.500z"/></svg></u><u><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.500 6.500l2 2M15.500 15.500l2 2M17.500 6.500l-2 2M8.500 15.500l-2 2"/></svg></u><u><svg viewBox="0 0 24 24"><path d="M8 12V6.500a1.500 1.500 0 013 0V11V5a1.500 1.500 0 013 0v6V7a1.500 1.500 0 013 0v7a6 6 0 01-11 3.300L4.500 14a1.500 1.500 0 012.500-1.500L8 14z"/></svg></u></div><div class="pane"><b data-fr="Confidentialité et sécurité">Privacy &amp; Security</b><h4 data-fr="Sécurité">Security</h4><div class="box"><p data-fr="« Manola » a été bloqué pour protéger votre Mac.">“Manola” was blocked to protect your Mac.</p><div class="pill"><span data-fr="Ouvrir quand même">Open Anyway</span><svg class="cur" viewBox="0 0 21 30" aria-hidden="true"><path d="M2 2v22l5.200-4.800 3.500 8 3.900-1.700-3.500-7.900H18z" fill="#000" stroke="#fff" stroke-width="1.800" stroke-linejoin="round"/></svg></div></div></div></div></div>
+   <h3 data-fr="3. Autorise-le une seule fois">3. Allow it, just once</h3><p data-fr="Réglages Système, Confidentialité et sécurité, tout en bas : Ouvrir quand même. Les mises à jour arrivent ensuite toutes seules.">System Settings, Privacy &amp; Security, scroll down: Open Anyway. Updates then arrive on their own.</p></li>
  </ol>
-
- <div class="two">
-  <div><h2 data-fr="Ça bloque ? Une seule ligne.">Stuck? One line does it.</h2><p data-fr="Ouvre l'app Terminal, colle cette ligne et appuie sur Entrée. Elle télécharge Manola, le copie dans Applications et l'ouvre.">Open the Terminal app, paste this line and press Return. It downloads Manola, copies it to Applications and opens it.</p>
-   <div class="cmd"><code id="code">curl -fsSL https://github.com/gaspardgrtt/Manola/releases/latest/download/install.sh | bash</code><button id="copy" data-fr="Copier">Copy</button></div>
-   <p class="small" style="margin-top:12px"><a href="https://github.com/gaspardgrtt/Manola/releases/latest/download/install.sh" data-fr="Lire le script avant">Read the script first</a></p></div>
-  <div><h2 data-fr="Ajoute ton iPhone.">Add your iPhone.</h2><p data-fr="L'iPhone et le Mac doivent être sur le même Wi-Fi.">Your iPhone and Mac need to be on the same Wi-Fi.</p>
-   <ol><li data-fr="Ouvre Manola sur le Mac, page iPhone : un code s'affiche.">Open Manola on the Mac and go to the iPhone page. A code appears.</li><li data-fr="Scanne-le avec l'appareil photo de l'iPhone.">Scan it with the iPhone camera.</li><li data-fr="Touche Partager, puis Sur l'écran d'accueil.">Tap Share, then Add to Home Screen.</li><li data-fr="Choisis une photo et glisse-la vers le haut.">Pick a photo and swipe it up.</li></ol></div>
-  <div><h2 data-fr="macOS demande un accès ?">macOS asks for access?</h2><p data-fr="Seulement quand une fonction en a besoin. Si tu refuses, seule cette fonction s'arrête.">Only when a feature needs it. If you say no, only that feature stays off.</p>
+</div>
+<main class="low">
+ <section class="stuck"><div><h2 data-fr="Ça bloque ? Une seule ligne.">Stuck? One line does it.</h2><p data-fr="Ouvre l'app Terminal, colle cette ligne et appuie sur Entrée. Elle télécharge Manola, le copie dans Applications et l'ouvre.">Open the Terminal app, paste this line and press Return. It downloads Manola, copies it to Applications and opens it.</p>
+  <p class="small"><a href="https://github.com/gaspardgrtt/Manola/releases/latest/download/install.sh" data-fr="Lire le script avant">Read the script first</a></p></div>
+  <div class="term"><header><span class="lights"><i></i><i></i><i></i></span>Terminal<button id="copy" data-fr="Copier">Copy</button></header><code id="code">curl -fsSL https://github.com/gaspardgrtt/Manola/releases/<wbr>latest/download/<wbr>install.sh | bash</code></div></section>
+ <section class="trio g">
+  <div><h2 data-fr="Ajoute ton iPhone.">Add your iPhone.</h2><p data-fr="L'iPhone et le Mac doivent être sur le même Wi‑Fi.">Your iPhone and Mac need to be on the same Wi‑Fi.</p>
+   <ol><li><span data-fr="Ouvre Manola sur le Mac, page iPhone : un code s'affiche.">Open Manola on the Mac and go to the iPhone page. A code appears.</span></li><li><span data-fr="Scanne-le avec l'appareil photo de l'iPhone.">Scan it with the iPhone camera.</span></li><li><span data-fr="Touche Partager, puis Sur l'écran d'accueil.">Tap Share, then Add to Home Screen.</span></li><li><span data-fr="Choisis une photo et glisse-la vers le haut.">Pick a photo and swipe it up.</span></li></ol></div>
+  <div><h2 data-fr="Un accès demandé ?">Asked for access?</h2><p data-fr="Seulement quand une fonction en a besoin. Si tu refuses, seule cette fonction s'arrête.">Only when a feature needs it. If you say no, only that feature stays off.</p>
    <dl><div><dt data-fr="Caméra">Camera</dt><dd data-fr="Visage, miroir">Face, mirror</dd></div><div><dt data-fr="Accessibilité">Accessibility</dt><dd data-fr="Gestes, appels, dictée">Gestures, calls, dictation</dd></div><div><dt data-fr="Micro">Microphone</dt><dd data-fr="Dictée">Dictation</dd></div><div><dt data-fr="Calendrier, position">Calendar, location</dt><dd data-fr="Rendez-vous, météo">Events, weather</dd></div></dl></div>
-  <div><h2 data-fr="Les raccourcis à garder.">Shortcuts worth keeping.</h2><p data-fr="Tu les retrouves dans Manola, page Raccourcis.">You'll find them in Manola too, on the Shortcuts page.</p>
-   <dl><div><dt data-fr="Verrouiller l'écran">Lock the screen</dt><dd>⌥ ⌘ L</dd></div><div><dt data-fr="Note rapide">Quick note</dt><dd>⌃ ⌥ N</dd></div><div><dt data-fr="Miroir">Mirror</dt><dd>⌃ ⌥ M</dd></div><div><dt data-fr="Traduire la sélection">Translate the selection</dt><dd>⌃ ⌥ T</dd></div></dl></div>
- </div>
+  <div><h2 data-fr="Quatre raccourcis.">Four shortcuts.</h2><p data-fr="Tu les retrouves dans Manola, page Raccourcis.">You'll find them in Manola too, on the Shortcuts page.</p>
+   <dl><div><dt data-fr="Verrouiller l'écran">Lock the screen</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>L</kbd></dd></div><div><dt data-fr="Note rapide">Quick note</dt><dd><kbd>⌃</kbd><kbd>⌥</kbd><kbd>N</kbd></dd></div><div><dt data-fr="Miroir">Mirror</dt><dd><kbd>⌃</kbd><kbd>⌥</kbd><kbd>M</kbd></dd></div><div><dt data-fr="Traduire la sélection">Translate the selection</dt><dd><kbd>⌃</kbd><kbd>⌥</kbd><kbd>T</kbd></dd></div></dl></div>
+ </section>
 </main>
-<footer class="g"><p data-fr="Manola est une app indépendante, sans lien avec Apple.">Manola is an independent app, not affiliated with Apple.</p><a href="./" data-fr="Retour au site">Back to the site</a></footer>
+<footer><nav class="g"><a href="./" data-fr="Retour au site">Back to the site</a><a href="./#privacy" data-fr="Vie privée">Privacy</a><a href="./#faq" data-fr="Questions">Questions</a><a href="https://github.com/gaspardgrtt/Manola/releases" data-fr="Toutes les versions">All versions</a></nav>
+ <p class="g" data-fr="Manola est une app indépendante, sans lien avec Apple.">Manola is an independent app, not affiliated with Apple.</p>
+ <div class="giant" aria-hidden="true"><span>Manola</span></div></footer>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -106,6 +138,15 @@ $('#copy').onclick=async e=>{const b=e.currentTarget,ok=await copy($('#code').te
 words();
 /* Le fichier part tout seul, une seule fois (recharger la page ne le relance pas). */
 if(fresh){history.replaceState(null,'','guide.html');setTimeout(()=>location.href=$('#dl').href,600)}
+/* ── Chaque bloc s'affiche quand on arrive dessus, une seule fois ── */
+if(!calm&&'IntersectionObserver'in window){
+ const els=$$('.steps>li,.stuck>div,.trio>div,footer nav,footer p,.giant').filter(e=>e.getBoundingClientRect().top>innerHeight*.92);
+ const show=(e,d)=>{e.classList.remove('wait');if(d!==null)e.animate([{opacity:0,translate:e.matches('.giant')?'0 0':'0 34px'},{opacity:1,translate:'0 0'}],{duration:850,delay:d,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})};
+ const io=new IntersectionObserver(l=>{let k=0;l.forEach(({target:e,isIntersecting:on})=>{if(!on||!e.matches('.wait'))return;io.unobserve(e);show(e,90*k++);
+  /* un saut direct plus bas : ce qui est au-dessus est déjà là */
+  for(const b of els){if(b===e)break;if(b.matches('.wait')&&b.getBoundingClientRect().bottom<0){io.unobserve(b);show(b,null)}}})},{rootMargin:'0px 0px -40px 0px'});
+ els.forEach(e=>{e.classList.add('wait');io.observe(e)});
+}
 }
 </script>
 </body>
